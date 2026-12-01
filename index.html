@@ -220,7 +220,7 @@ function start(profile){
  unsubs.push(B.sub("projSecrets",mine,l=>{PSEC=Object.fromEntries(l.map(x=>[x.id,x]));render()}));
  unsubs.push(B.sub("projRequests",reqs,l=>{REQS=l.sort((a,b)=>b.ts-a.ts);render();if($("mReq").classList.contains("on"))openReqs(1)}));
 }
-async function doLogin(){$("lerr").textContent="";try{await B.login(g("lu").trim().toLowerCase(),g("lp"))}catch(e){$("lerr").textContent="اسم المستخدم أو الباسورد غلط."}}
+let LF=0,LU=0;async function doLogin(){const now=Date.now();if(now<LU){$("lerr").textContent="محاولات كتير. استنى "+Math.ceil((LU-now)/1000)+" ثانية.";return}$("lerr").textContent="";try{await B.login(g("lu").trim().toLowerCase(),g("lp"));LF=0}catch(e){console.warn("login",e&&e.code);LF++;if(LF>=5||/too-many/.test(String(e&&e.code))){LU=Date.now()+Math.min(300000,30000*(LF-4>0?LF-4:1));$("lerr").textContent="محاولات كتير. استنى شوية وجرب تاني."}else $("lerr").textContent="اسم المستخدم أو الباسورد غلط."}}
 /* ---------- render ---------- */
 function devName(id){const d=DEVS.find(x=>x.id==id);return d?d.name:"?"}
 function visDevs(){return DEVS.filter(d=>showHidden?true:!d.hidden)}
@@ -280,7 +280,7 @@ function resetF(){["q","aMin","aMax","yMin","dMax","mMax","fDev","fType","fInst"
 function closeM(i){$(i).classList.remove("on")}
 /* ---------- project form ---------- */
 function addU(u){u=u||{};const d=document.createElement("div");d.className="u";
- d.innerHTML=`<select>${UTYPES.map(t=>`<option ${t==u.type?"selected":""}>${t}</option>`).join("")}</select><input type="number" placeholder="مساحة م²" value="${u.size||""}"><input type="number" placeholder="السعر" value="${u.price||""}"><input type="number" placeholder="المقدم" value="${u.down||""}"><input type="number" placeholder="سنين" value="${u.years||""}"><input type="number" placeholder="قسط شهري" value="${u.monthly||""}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("uBox").appendChild(d)}
+ d.innerHTML=`<select>${UTYPES.map(t=>`<option ${t==u.type?"selected":""}>${t}</option>`).join("")}</select><input type="number" placeholder="مساحة م²" value="${esc(u.size)}"><input type="number" placeholder="السعر" value="${esc(u.price)}"><input type="number" placeholder="المقدم" value="${esc(u.down)}"><input type="number" placeholder="سنين" value="${esc(u.years)}"><input type="number" placeholder="قسط شهري" value="${esc(u.monthly)}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("uBox").appendChild(d)}
 function devFilter(){const q=norm(g("pDevQ")),cur=g("pDev");const l=DEVS.filter(d=>(!d.hidden||d.id==cur)&&(!q||norm(d.name).includes(q)||d.id==cur));$("pDev").innerHTML=l.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");if(l.some(d=>d.id==cur))$("pDev").value=cur;else if(q&&l.length)$("pDev").value=l[0].id}
 function openForm(id,devId){editId=id||null;
  if(!DEVS.length){toast("ضيف مطور الأول");openDev();return}
@@ -377,9 +377,9 @@ async function createUser(){$("nuErr").textContent="";const u=g("nuUser").trim()
  if(!/^[a-z0-9._-]{3,20}$/.test(u)){$("nuErr").textContent="اسم المستخدم حروف إنجليزي صغيرة وأرقام بس، من 3 لـ 20.";return}
  if(!nm){$("nuErr").textContent="اكتب الاسم الكامل.";return}
  if(USERS.some(x=>x.username==u)){$("nuErr").textContent="اسم المستخدم موجود قبل كدا (ممكن يكون حساب ليدز قديم).";return}
- const pw=genPw();try{await B.createUser(u,nm,pw);showPw(nm,u,pw,"حساب جديد");$("nuName").value="";$("nuUser").value=""}catch(e){$("nuErr").textContent="معرفش أعمل الحساب: "+(e.code||e.message)}}
+ const pw=genPw();try{await B.createUser(u,nm,pw);showPw(nm,u,pw,"حساب جديد");$("nuName").value="";$("nuUser").value=""}catch(e){$("nuErr").textContent=(console.warn("createUser",e&&e.code),/already|in-use/.test(String(e&&e.code))?"اسم المستخدم ده موجود قبل كده.":"معرفش أعمل الحساب، جرب تاني.")}}
 async function resetPw(uid){const u=USERS.find(x=>(x.uid||x.id)==uid);if(!confirm(`تعمل ريست لباسورد ${u.name||u.username}؟`))return;const pw=genPw();
- try{await B.resetPassword(u.username,pw);await B.set("users",uid,{mustChange:true});showPw(u.name||u.username,u.username,pw,"باسورد مؤقت جديد")}catch(e){alert("الريست ما نفعش: "+(e.message||e))}}
+ try{await B.resetPassword(u.username,pw);await B.set("users",uid,{mustChange:true});showPw(u.name||u.username,u.username,pw,"باسورد مؤقت جديد")}catch(e){console.warn("reset",e&&e.code);alert("الريست ما نفعش، جرب تاني.")}}
 async function toggleUser(uid){const u=USERS.find(x=>(x.uid||x.id)==uid);await B.set("users",uid,{active:u.active===false})}
 function showPw(nm,u,pw,kind){$("pwShow").innerHTML=`<div class="sample"><b>${kind}: ${esc(nm)}</b> (اليوزر <span class="num">${esc(u)}</span>)<br>الباسورد المؤقت: <b class="num" style="font-size:18px;user-select:all">${esc(pw)}</b><br><button class="ic sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${pw}');toast('اتنسخ')">نسخ</button> <span class="who">بيظهر مرة واحدة بس. ابعته للموظف بنفسك.</span></div>`}
 async function changePw(){const a=g("pw1"),b=g("pw2");$("pwErr").textContent="";if(a.length<6){$("pwErr").textContent="6 أحرف على الأقل.";return}if(a!==b){$("pwErr").textContent="الباسوردين مش زي بعض.";return}
@@ -394,7 +394,7 @@ async function readMedia(){const out=[],lim=isAdmin()||!editId?{n:12,m:1400,q:.7
  return out}
 async function writeMedia(pid,items,by){let m=0,u=0;for(const it of items){await B.add("projMedia",null,{projectId:pid,kind:it.kind,data:it.data,createdByUid:by,ts:Date.now()});it.kind=="master"?m++:u++}return{m,u}}
 async function showGal(pid){const p=PROJ.find(x=>x.id==pid);$("gTitle").textContent=p.name;$("gBody").innerHTML='<div class="empty">بيحمّل...</div>';$("mGal").classList.add("on");
- const l=await B.get("projMedia",{f:"projectId",v:pid});const sec=(t,k)=>{const a=l.filter(x=>x.kind==k);return a.length?`<h3 style="color:#0f4a3c;margin:6px 0">${t}</h3>`+a.map(x=>`<div><img src="${x.data}" style="width:100%;border-radius:10px;border:1px solid #ddd3bc">${isAdmin()?`<button class="ic sm" style="color:var(--bad);margin-top:4px" onclick="delMedia('${x.id}','${pid}','${k}')">مسح الصورة</button>`:""}</div>`).join(""):""};
+ const l=await B.get("projMedia",{f:"projectId",v:pid});const sec=(t,k)=>{const a=l.filter(x=>x.kind==k);return a.length?`<h3 style="color:#0f4a3c;margin:6px 0">${t}</h3>`+a.map(x=>`<div><img src="${/^data:image\//.test(x.data)?x.data:""}" style="width:100%;border-radius:10px;border:1px solid #ddd3bc">${isAdmin()?`<button class="ic sm" style="color:var(--bad);margin-top:4px" onclick="delMedia('${x.id}','${pid}','${k}')">مسح الصورة</button>`:""}</div>`).join(""):""};
  $("gBody").innerHTML=sec("المخطط العام","master")+sec("صور الوحدات","unit")||'<div class="empty">مفيش صور</div>'}
 async function delMedia(id,pid,k){if(!confirm("تمسح الصورة؟"))return;await B.del("projMedia",id);const p=PROJ.find(x=>x.id==pid);await B.set("projects",pid,k=="master"?{mediaM:Math.max(0,(p.mediaM||0)-1)}:{mediaU:Math.max(0,(p.mediaU||0)-1)});showGal(pid)}
 </script>
