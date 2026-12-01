@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العربي للمشاريع</title><style>
+:root{--navy:#f4f0e6;--navy2:#fffdf8;--navy3:#efe7d3;--gold:#0f4a3c;--gold2:#a47c2b;--txt:#1f2a26;--mut:#6b756f;--ok:#1d7a4f;--bad:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{background:linear-gradient(180deg,#0f4a3c,#0a3a2f);border-bottom:3px solid #a47c2b;color:#f6efdc;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{width:46px;height:46px;object-fit:contain}
+header h1{font-size:19px;margin:0;color:#e9c46a;letter-spacing:.3px}
+header small{color:#c9d8cf;display:block;font-size:12px}
+.sp{flex:1}
+.sr{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;margin-bottom:6px}
+.dphones{background:#faf3de;border:1px solid #e6d6a4;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.dphones .num{display:inline-block;margin:0 4px}
+.dev>h2 .sm{margin-right:8px}
+.ic{background:#fffdf8;border:1px solid var(--gold2);color:#0f4a3c;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+.ic:hover{background:var(--navy3)}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tab{flex:1;text-align:center;padding:12px;border-radius:12px;background:var(--navy2);border:1px solid #ddd3bc;cursor:pointer;font-weight:700}
+.tab.on{background:#0f4a3c;color:#fff;border-color:#0f4a3c}
+.tab span{display:block;font-size:12px;font-weight:400;opacity:.8}
+.tiers{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;background:var(--navy2);border:1px solid #ddd3bc;cursor:pointer;font-size:14px}
+.chip.on{border-color:#a47c2b;color:#0f4a3c;background:#f3e6bf;font-weight:700}
+.panel{background:var(--navy2);border:1px solid #ddd3bc;border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+input,select,textarea{width:100%;background:#fff;color:var(--txt);border:1px solid #d3c7a8;border-radius:9px;padding:9px;font-size:14px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.count{color:var(--mut);font-size:13px;margin:6px 2px}
+.dev{margin-bottom:16px}
+.dev>h2{font-size:16px;color:#0f4a3c;margin:14px 2px 6px;border-bottom:1px solid #ddd3bc;padding-bottom:4px}
+.card{background:var(--navy2);border:1px solid #ddd3bc;border-right:4px solid var(--gold2);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px #0f4a3c14}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #d3c7a8;color:var(--mut)}
+.tag.g{border-color:var(--gold2);color:#7d5d18;background:#faf3de}
+.tag.imm{border-color:var(--ok);color:var(--ok)}.tag.far{border-color:#6a5acd;color:#5a4bb8}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{color:var(--mut);font-weight:400;text-align:right;padding:6px;border-bottom:1px solid #ddd3bc}
+td{padding:7px 6px;border-bottom:1px solid #eee6d2}
+.num{direction:ltr;text-align:right;unicode-bidi:plaintext}
+.row-act{display:flex;gap:6px;margin-top:8px}
+.sm{font-size:12px;padding:5px 10px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.sample{background:#fbf1d3;border:1px solid var(--gold2);color:#6d5214;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.modal{position:fixed;inset:0;background:#0a2a2299;display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--navy2);border:1px solid var(--gold2);border-radius:16px;padding:16px;width:100%;max-width:640px}
+.box h2{margin-top:0;color:#0f4a3c}
+.units .u{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr auto;gap:5px;margin-bottom:6px}
+.pri{background:#0f4a3c;color:#fff;border:none;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:24px 10px}
+footer b{color:#0f4a3c}
+@media(max-width:600px){.units .u{grid-template-columns:1fr 1fr}}
+.login{max-width:360px;margin:12vh auto;padding:22px;text-align:center}
+.login img{width:84px;height:84px;object-fit:contain}
+.login h1{color:#0f4a3c;margin:8px 0 2px}
+.login p{color:var(--mut);font-size:13px;margin:0 0 16px}
+.login input{margin-bottom:10px;text-align:center}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:6px}
+.badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:999px;background:#b3392f;color:#fff;font-size:12px;margin-right:4px}
+.req{border:1px solid #ddd3bc;border-right:4px solid var(--gold2);border-radius:12px;padding:10px;margin-bottom:10px;background:#fffdf8}
+.req .df{font-size:13px;margin:4px 0;padding:6px 8px;background:#faf3de;border-radius:8px}
+.req .old{color:#b3392f;text-decoration:line-through}.req .new{color:#1d7a4f;font-weight:700}
+.st{font-size:12px;padding:2px 8px;border-radius:999px}
+.st.pending{background:#f3e6bf;color:#7d5d18}.st.approved{background:#d9f0e2;color:#1d7a4f}.st.rejected{background:#f6d9d6;color:#b3392f}
+.who{font-size:12px;color:var(--mut)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f4a3c;color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:50;font-size:14px}
+.demo{background:#6a5acd;color:#fff;text-align:center;font-size:12px;padding:3px}
+@font-face{font-family:'Cairo';font-weight:400;src:url(Cairo-400.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Cairo';font-weight:700;src:url(Cairo-700.ttf) format('truetype');font-display:swap}
+body,input,select,textarea,button{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif!important}
+.dev{margin-bottom:8px;border:1px solid #ddd3bc;border-radius:12px;background:#fffdf8;overflow:hidden}
+.dh{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer;flex-wrap:wrap;user-select:none}
+.dh:hover{background:#f6efdc}.dh b{font-size:16px;color:#0f4a3c}.dh .ch{color:#a47c2b;width:14px}
+.dph{color:var(--mut);font-size:13px}
+.db{padding:4px 10px 10px;border-top:1px solid #eee6d2;background:#faf7ee}
+.dev.hid{opacity:.6}
+.dev>h2{display:none}
+header{flex-wrap:wrap}
+header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
+@media(max-width:600px){header h1{font-size:16px}.dh b{font-size:15px}.tiers{gap:5px}.chip{padding:6px 10px;font-size:13px}}
+</style></head><body>
+<div id="demoBar" class="demo" style="display:none"></div>
+<div id="loginView" class="login" style="display:none">
+<img src="Elaraby.png" alt="العربي"><h1>العربي للمشاريع</h1><p>سجل مشاريع طريق السخنة والزعفرانة</p>
+<input id="lu" placeholder="اسم المستخدم" autocapitalize="none" autocomplete="username" style="direction:ltr">
+<input id="lp" type="password" placeholder="الباسورد" autocomplete="current-password" style="direction:ltr" onkeydown="if(event.key=='Enter')doLogin()">
+<div class="err" id="lerr"></div>
+<button class="pri" style="width:100%" onclick="doLogin()">دخول</button>
+<footer>تطوير: <b>عمر إسماعيل</b> · إدارة: <b>أحمد العربي</b></footer>
+</div>
+<div id="appView" style="display:none">
+<header>
+<img src="Elaraby.png" alt="العربي">
+<div><h1>العربي للمشاريع</h1><small id="who"></small></div>
+<div class="sp"></div>
+<button class="ic" onclick="openForm()">＋ مشروع</button>
+<button class="ic" onclick="openDev()">＋ مطور</button>
+<button class="ic" id="reqBtn" onclick="openReqs()">طلبات</button>
+<button class="ic" id="toolsBtn" onclick="openTools()">⚙</button>
+<button class="ic" onclick="B.logout()">خروج</button>
+</header>
+<main>
+<div class="tabs" id="areaTabs"></div>
+<div class="tiers" id="tierChips"></div>
+<div class="panel"><div class="grid">
+<div style="grid-column:span 2"><label>بحث (مطور / مشروع / مكان)</label><input id="q" placeholder="اكتب أي حاجة..." oninput="render()"></div>
+<div><label>المطور</label><select id="fDev" onchange="render()"></select></div>
+<div><label>نوع الوحدة</label><select id="fType" onchange="render()"></select></div>
+</div>
+<details style="margin-top:8px"><summary class="ic sm" style="display:inline-block;cursor:pointer">فلاتر المساحة والتقسيط</summary><div class="grid" style="margin-top:8px"><div><label>مساحة من (م²)</label><input id="aMin" type="number" oninput="render()"></div>
+<div><label>مساحة إلى (م²)</label><input id="aMax" type="number" oninput="render()"></div>
+<div><label>التقسيط</label><select id="fInst" onchange="render()"><option value="">الكل</option><option value="yes">بتقسيط</option><option value="no">كاش فقط</option></select></div>
+<div><label>مدة التقسيط من (سنين)</label><input id="yMin" type="number" placeholder="مثلاً 7" oninput="render()"></div>
+<div><label>أقصى مقدم (ج)</label><input id="dMax" type="number" oninput="render()"></div>
+<div><label>أقصى قسط شهري (ج)</label><input id="mMax" type="number" oninput="render()"></div>
+</div></details><div style="margin-top:8px"><button class="ic sm" onclick="resetF()">مسح الفلاتر</button></div></div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+</main>
+<footer>تطوير: <b>عمر إسماعيل</b> · إدارة: <b>أحمد العربي</b> · شركة العربي للعقارات</footer>
+</div>
+
+<div class="modal" id="mForm"><div class="box">
+<h2 id="fTitle">مشروع جديد</h2>
+<div id="fNote" class="sample" style="display:none">إنت موظف: التعديل بيتبعت للمدير كطلب، ومش هيتطبق غير لما يوافق.</div>
+<div class="grid">
+<div style="grid-column:1/-1"><label>المطور / الشركة (اختار من المطورين الموجودين)</label><input id="pDevQ" placeholder="🔍 ابحث عن المطور..." oninput="devFilter()" style="margin-bottom:5px"><select id="pDev" size="1"></select><div class="who">مش لاقيه؟ <a href="#" onclick="closeM('mForm');openDev();return false" style="color:#0f4a3c">ضيف مطور جديد</a></div></div>
+<div><label>اسم المشروع</label><input id="pName"></div>
+<div><label>المنطقة</label><select id="pArea"></select></div>
+<div><label>التسليم</label><select id="pTier"></select></div>
+<div><label>الموقع / الكيلو</label><input id="pLoc"></div>
+<div><label>تاريخ التسليم</label><input id="pDate"></div>
+<div><label>رقم سيلز المشروع 🔒</label><input id="pSales" inputmode="tel" style="direction:ltr"></div>
+</div>
+<div style="margin-top:8px"><label>ملاحظات</label><textarea id="pNote" rows="2"></textarea></div>
+<details style="margin-top:10px"><summary class="ic sm" style="display:inline-block;cursor:pointer">📎 صور ومخطط (اختياري)</summary>
+<div class="panel" style="margin-top:8px"><label>المخطط العام (لو المشروع لسه مبنيش)</label><input type="file" id="mMaster" accept="image/*" multiple>
+<label style="margin-top:8px">صور الوحدات (ديكور / تقسيم)</label><input type="file" id="mUnits" accept="image/*" multiple>
+<div class="who" id="mHave"></div><div class="who">الصور بتتصغر تلقائي. لو الموظف ضاف صور على مشروع موجود، بتروح للمدير مع طلب التعديل.</div></div></details>
+<h3 style="color:#0f4a3c">الوحدات</h3>
+<div class="units" id="uBox"></div>
+<button class="ic sm" onclick="addU()">＋ وحدة</button>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="pri" id="pSave" onclick="saveP()">حفظ</button><button class="ic" onclick="closeM('mForm')">إلغاء</button><div class="sp"></div><button class="ic" id="delBtn" style="color:var(--bad)" onclick="delP()">حذف</button></div>
+</div></div>
+
+<div class="modal" id="mDev"><div class="box">
+<h2 id="dTitle">مطور جديد</h2>
+<div id="dNote" class="sample" style="display:none">إنت موظف: التعديل بيتبعت للمدير كطلب.</div>
+<div class="grid"><div><label>اسم المطور</label><input id="dName"></div>
+<div><label>تليفون الشركة (الكل يشوفه)</label><input id="dPhone" inputmode="tel" style="direction:ltr"></div></div>
+<h3 style="color:#0f4a3c">سيلز الشركة 🔒</h3>
+<div id="dSales"></div>
+<button class="ic sm" onclick="addS()">＋ سيلز</button>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="pri" onclick="saveDev()">حفظ</button><button class="ic" onclick="closeM('mDev')">إلغاء</button></div>
+</div></div>
+
+<div class="modal" id="mReq"><div class="box"><h2 id="rTitle">الطلبات</h2><div id="rList"></div><button class="ic" onclick="closeM('mReq')">إغلاق</button></div></div>
+
+<div class="modal" id="mTools"><div class="box"><h2>أدوات المدير</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="ic" onclick="closeM('mTools');openUsers()">الحسابات</button>
+<label class="ic" style="margin:0">رفع ملف JSON <input type="file" accept=".json" style="display:none" onchange="importF(this)"></label>
+<button class="ic" onclick="exportJ()">تنزيل JSON</button><button class="ic" onclick="exportCSV()">تنزيل CSV</button></div>
+<div style="margin-top:14px"><button class="ic" onclick="closeM('mTools')">إغلاق</button></div></div></div>
+<div class="modal" id="mUsers"><div class="box"><h2>الحسابات</h2>
+<div id="pwShow"></div>
+<div class="panel"><div class="grid"><div><label>الاسم الكامل</label><input id="nuName" placeholder="مثلاً ملك مجدي"></div><div><label>اسم المستخدم (إنجليزي)</label><input id="nuUser" placeholder="malak" style="direction:ltr" autocapitalize="none"></div></div>
+<div class="err" id="nuErr"></div><button class="pri" onclick="createUser()">إنشاء حساب موظف</button>
+<div class="who" style="margin-top:6px">الباسورد بيتولد لوحده ويظهرلك مرة واحدة، والموظف لازم يغيره أول دخول.</div></div>
+<div id="uList"></div><button class="ic" onclick="closeM('mUsers')">إغلاق</button></div></div>
+<div class="modal" id="mPw"><div class="box"><h2>غيّر الباسورد</h2><p class="who">لازم تختار باسورد جديد قبل ما تكمل.</p>
+<input id="pw1" type="password" placeholder="الباسورد الجديد (6 أحرف على الأقل)" style="direction:ltr;margin-bottom:8px"><input id="pw2" type="password" placeholder="تأكيد الباسورد" style="direction:ltr">
+<div class="err" id="pwErr"></div><button class="pri" onclick="changePw()">حفظ</button></div></div>
+<div class="modal" id="mGal"><div class="box" style="max-width:820px"><h2 id="gTitle"></h2><div id="gBody" style="display:grid;gap:10px"></div><button class="ic" style="margin-top:10px" onclick="closeM('mGal')">إغلاق</button></div></div>
+<div id="toast"></div>
+
+<script>const AREAS={sokhna:"طريق السخنة",zafarana:"الزعفرانة"};
+const TIERS={immediate:"تسليم فوري",near:"تسليم قريب",far:"تسليم بعيد"};
+const UTYPES=["شاليه","شقة","استوديو","دوبلكس","فيلا","تاون هاوس","توين هاوس","كابينة"];
+const FL={media:"صور / مخطط",name:"الاسم",devId:"المطور",area:"المنطقة",tier:"التسليم",loc:"الموقع",date:"تاريخ التسليم",note:"ملاحظات",units:"الوحدات",sales:"رقم سيلز المشروع",phone:"تليفون الشركة",salesTeam:"سيلز الشركة"};
+const g=i=>document.getElementById(i).value;
+const $=i=>document.getElementById(i);
+const norm=s=>(s||"").toString().toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\u064B-\u0652]/g,"");
+const nf=n=>n?Number(n).toLocaleString("en-US"):"-";
+const esc=s=>(s===undefined||s===null?"":s).toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
+/* ---------- state ---------- */
+let ME=null,DEVS=[],PROJ=[],DSEC={},PSEC={},REQS=[];
+let area="sokhna",tier="",editId=null,editDevId=null,showHidden=false;
+let OPEN=JSON.parse(localStorage.getItem("proj_open")||"{}"),ALLMODE=localStorage.getItem("proj_allmode")||"";
+const isAdmin=()=>ME&&ME.role==="admin";
+let unsubs=[];
+function start(profile){
+ ME=profile;unsubs.forEach(f=>f());unsubs=[];
+ if(!ME){$("appView").style.display="none";$("loginView").style.display="block";return}
+ $("loginView").style.display="none";$("appView").style.display="block";
+ if(ME.mustChange)$("mPw").classList.add("on");
+ $("who").textContent=(ME.name||ME.username)+(isAdmin()?" · مدير":" · موظف");
+ $("toolsBtn").style.display=isAdmin()?"":"none";
+ const mine=isAdmin()?"all":{f:"createdByUid",v:ME.uid};
+ const reqs=isAdmin()?"all":{f:"byUid",v:ME.uid};
+ unsubs.push(B.sub("projDevs","all",l=>{DEVS=l;render()}));
+ unsubs.push(B.sub("projects","all",l=>{PROJ=l;render()}));
+ unsubs.push(B.sub("projDevSecrets",mine,l=>{DSEC=Object.fromEntries(l.map(x=>[x.id,x]));render()}));
+ unsubs.push(B.sub("projSecrets",mine,l=>{PSEC=Object.fromEntries(l.map(x=>[x.id,x]));render()}));
+ unsubs.push(B.sub("projRequests",reqs,l=>{REQS=l.sort((a,b)=>b.ts-a.ts);render();if($("mReq").classList.contains("on"))openReqs(1)}));
+}
+async function doLogin(){$("lerr").textContent="";try{await B.login(g("lu").trim().toLowerCase(),g("lp"))}catch(e){$("lerr").textContent="اسم المستخدم أو الباسورد غلط."}}
+/* ---------- render ---------- */
+function devName(id){const d=DEVS.find(x=>x.id==id);return d?d.name:"?"}
+function visDevs(){return DEVS.filter(d=>showHidden?true:!d.hidden)}
+function render(){
+ if(!ME)return;
+ const pend=REQS.filter(r=>r.status=="pending").length;
+ $("reqBtn").innerHTML=(isAdmin()?"طلبات":"طلباتي")+(pend&&isAdmin()?`<span class="badge">${pend}</span>`:"");
+ $("areaTabs").innerHTML=Object.entries(AREAS).map(([k,v])=>`<div class="tab ${area==k?'on':''}" onclick="area='${k}';render()">${v}<span>${PROJ.filter(p=>p.area==k).length} مشروع</span></div>`).join("");
+ const hiddenIds=new Set(DEVS.filter(d=>d.hidden&&!showHidden).map(d=>d.id));
+ const inA=PROJ.filter(p=>p.area==area&&!hiddenIds.has(p.devId));
+ $("tierChips").innerHTML=[["","الكل"],...Object.entries(TIERS)].map(([k,v])=>`<div class="chip ${tier==k?'on':''}" onclick="tier='${k}';render()">${v} (${inA.filter(p=>!k||p.tier==k).length})</div>`).join("")+
+  `<div class="sp"></div><div class="chip" onclick="setAll('open')">فتح الكل</div><div class="chip" onclick="setAll('closed')">قفل الكل</div>`+(isAdmin()?`<div class="chip ${showHidden?'on':''}" onclick="showHidden=!showHidden;render()">المخفية (${DEVS.filter(d=>d.hidden).length})</div>`:"");
+ const devs=[...new Set(inA.map(p=>p.devId))].map(devName).sort(),types=[...new Set(inA.flatMap(p=>p.units.map(u=>u.type)))].sort();
+ fill("fDev",devs,"كل المطورين");fill("fType",types,"كل الأنواع");
+ const q=norm(g("q")),dv=g("fDev"),ty=g("fType"),aMin=+g("aMin")||0,aMax=+g("aMax")||0,inst=g("fInst"),yMin=+g("yMin")||0,dMax=+g("dMax")||0,mMax=+g("mMax")||0;
+ const hasU=aMin||aMax||inst||yMin||dMax||mMax||ty,filtering=hasU||q||dv||tier;
+ const res=[];
+ inA.forEach(p=>{
+  if(tier&&p.tier!=tier)return;const dn=devName(p.devId);if(dv&&dn!=dv)return;
+  if(q&&!norm([dn,p.name,p.loc,p.note,p.date].join(" ")).includes(q))return;
+  const us=p.units.filter(u=>{
+   if(ty&&u.type!=ty)return false;
+   if(aMin&&u.size<aMin)return false;if(aMax&&u.size>aMax)return false;
+   const hi=+u.years>0||+u.monthly>0;
+   if(inst=="yes"&&!hi)return false;if(inst=="no"&&hi)return false;
+   if(yMin&&!(+u.years>=yMin))return false;
+   if(dMax&&!(+u.down<=dMax))return false;
+   if(mMax&&!(+u.monthly>0&&+u.monthly<=mMax))return false;return true});
+  if(hasU&&!us.length)return;
+  res.push({p,us:hasU?us:p.units})});
+ const by={};res.forEach(r=>(by[r.p.devId]=by[r.p.devId]||[]).push(r));
+ // developers with no projects in this view still listed when no filter
+ if(!filtering)visDevs().forEach(d=>{if(!by[d.id]&&isAdmin())by[d.id]=[]});
+ const ids=Object.keys(by).sort((a,b)=>devName(a).localeCompare(devName(b)));
+ $("count").textContent=`${ids.length} مطور · ${res.length} مشروع`+(hasU?" · الوحدات المطابقة بس ظاهرة":"");
+ if(!ids.length){$("list").innerHTML='<div class="empty">مفيش نتائج</div>';return}
+ const defOpen=ALLMODE?ALLMODE=="open":ids.length<=6;
+ $("list").innerHTML=ids.map(id=>{
+  const d=DEVS.find(x=>x.id==id)||{name:"?"},rs=by[id],open=filtering?true:(OPEN[id]!==undefined?OPEN[id]:defOpen);
+  const nu=rs.reduce((a,r)=>a+r.us.length,0);
+  return `<div class="dev ${d.hidden?'hid':''}"><div class="dh" onclick="tog('${id}')"><span class="ch">${open?"▾":"▸"}</span><b>${esc(d.name)}</b>${d.hidden?'<span class="tag">مخفي</span>':""}<span class="tag">${rs.length} مشروع</span><span class="tag">${nu} وحدة</span><span class="sp"></span>${d.phone?`<span class="num dph">${esc(d.phone)}</span>`:""}</div>
+  ${open?`<div class="db">${devBox(d)}${rs.map(card).join("")}${rs.length?"":'<div class="empty" style="padding:12px">مفيش مشاريع لسه</div>'}</div>`:""}</div>`}).join("")}
+function tog(id){const cur=OPEN[id]!==undefined?OPEN[id]:(ALLMODE?ALLMODE=="open":false);OPEN[id]=!cur;localStorage.setItem("proj_open",JSON.stringify(OPEN));render()}
+function setAll(m){ALLMODE=m;OPEN={};localStorage.setItem("proj_allmode",m);localStorage.setItem("proj_open","{}");render()}
+function devBox(d){const sec=DSEC[d.id],ss=sec?(sec.sales||[]).map(x=>`<span class="tag g">${esc(x.name)}: <span class="num">${esc(x.phone)}</span></span>`).join(" "):"";
+ const btn=`<button class="pri sm" style="padding:5px 12px" onclick="openForm(null,'${d.id}')">＋ مشروع لـ ${esc(d.name)}</button> <button class="ic sm" onclick="openDev('${d.id}')">${isAdmin()?"تعديل المطور":"اطلب تعديل"}</button>`+(isAdmin()?` <button class="ic sm" onclick="hideDev('${d.id}')">${d.hidden?"إظهار":"إخفاء"}</button> <button class="ic sm" style="color:var(--bad)" onclick="delDev('${d.id}')">حذف</button>`:"");
+ return `<div class="dphones">${d.phone?`تليفون الشركة: <span class="num">${esc(d.phone)}</span>`:""}${ss?`<div class="meta">🔒 ${ss}</div>`:""}<div class="row-act">${btn}</div></div>`}
+function card({p,us}){
+ const tc=p.tier=="immediate"?"imm":p.tier=="far"?"far":"",sl=PSEC[p.id]&&PSEC[p.id].sales;
+ return `<div class="card"><h3>${esc(p.name)}</h3><div class="meta"><span class="tag ${tc}">${TIERS[p.tier]}</span><span class="tag g">${AREAS[p.area]}</span>${p.loc?`<span class="tag">${esc(p.loc)}</span>`:""}${p.date?`<span class="tag">التسليم: ${esc(p.date)}</span>`:""}${sl?`<span class="tag g">🔒 سيلز: <span class="num">${esc(sl)}</span></span>`:""}</div>
+ ${p.note?`<div style="color:var(--mut);font-size:13px">${esc(p.note)}</div>`:""}
+ <table><tr><th>النوع</th><th>المساحة</th><th>السعر</th><th>المقدم</th><th>المدة</th><th>القسط الشهري</th></tr>
+ ${us.map(u=>`<tr><td>${esc(u.type)}</td><td class="num">${nf(u.size)} م²</td><td class="num">${nf(u.price)}</td><td class="num">${nf(u.down)}</td><td>${+u.years?u.years+" سنين":"كاش"}</td><td class="num">${nf(u.monthly)}</td></tr>`).join("")}</table>
+ <div class="row-act">${p.mediaM?`<button class="ic sm" onclick="showGal('${p.id}')">🗺 المخطط العام (${p.mediaM})</button>`:""}${p.mediaU?`<button class="ic sm" onclick="showGal('${p.id}')">📷 صور الوحدات (${p.mediaU})</button>`:""}<button class="ic sm" onclick="openForm('${p.id}')">${isAdmin()?"تعديل":"اطلب تعديل"}</button></div></div>`}
+function fill(id,arr,all){const el=$(id),v=el.value;el.innerHTML=`<option value="">${all}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join("");el.value=arr.includes(v)?v:""}
+function resetF(){["q","aMin","aMax","yMin","dMax","mMax","fDev","fType","fInst"].forEach(i=>$(i).value="");tier="";render()}
+function closeM(i){$(i).classList.remove("on")}
+/* ---------- project form ---------- */
+function addU(u){u=u||{};const d=document.createElement("div");d.className="u";
+ d.innerHTML=`<select>${UTYPES.map(t=>`<option ${t==u.type?"selected":""}>${t}</option>`).join("")}</select><input type="number" placeholder="مساحة م²" value="${u.size||""}"><input type="number" placeholder="السعر" value="${u.price||""}"><input type="number" placeholder="المقدم" value="${u.down||""}"><input type="number" placeholder="سنين" value="${u.years||""}"><input type="number" placeholder="قسط شهري" value="${u.monthly||""}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("uBox").appendChild(d)}
+function devFilter(){const q=norm(g("pDevQ")),cur=g("pDev");const l=DEVS.filter(d=>(!d.hidden||d.id==cur)&&(!q||norm(d.name).includes(q)||d.id==cur));$("pDev").innerHTML=l.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");if(l.some(d=>d.id==cur))$("pDev").value=cur;else if(q&&l.length)$("pDev").value=l[0].id}
+function openForm(id,devId){editId=id||null;
+ if(!DEVS.length){toast("ضيف مطور الأول");openDev();return}
+ const p=id?PROJ.find(x=>x.id==id):{devId:devId||DEVS[0].id,name:"",area,tier:tier||"immediate",loc:"",date:"",note:"",units:[{}]};
+ $("pDevQ").value="";$("pDev").innerHTML=DEVS.filter(d=>!d.hidden||d.id==p.devId).map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");$("pDevQ").style.display=id?"none":"";
+ $("pArea").innerHTML=Object.entries(AREAS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+ $("pTier").innerHTML=Object.entries(TIERS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+ $("fTitle").textContent=id?(isAdmin()?"تعديل مشروع":"طلب تعديل مشروع"):"مشروع جديد";
+ $("fNote").style.display=id&&!isAdmin()?"block":"none";$("pSave").textContent=id&&!isAdmin()?"ابعت الطلب للمدير":"حفظ";
+ $("delBtn").style.display=id&&isAdmin()?"":"none";
+ pDev.value=p.devId;pName.value=p.name;pArea.value=p.area;pTier.value=p.tier;pLoc.value=p.loc||"";pDate.value=p.date||"";pNote.value=p.note||"";
+ pSales.value=(id&&PSEC[id]&&PSEC[id].sales)||"";$("mMaster").value="";$("mUnits").value="";$("mHave").textContent=id&&(p.mediaM||p.mediaU)?`موجود: مخطط ${p.mediaM||0} · صور ${p.mediaU||0} (المسح من شاشة الصور)`:"";
+ $("uBox").innerHTML="";(p.units.length?p.units:[{}]).forEach(addU);$("mForm").classList.add("on")}
+function readUnits(){return [...document.querySelectorAll("#uBox .u")].map(r=>{const i=r.querySelectorAll("input,select");return{type:i[0].value,size:+i[1].value||0,price:+i[2].value||0,down:+i[3].value||0,years:+i[4].value||0,monthly:+i[5].value||0}}).filter(u=>u.size||u.price)}
+const unitTxt=us=>us.map(u=>`${u.type} ${u.size}م² / ${nf(u.price)}ج / مقدم ${nf(u.down)} / ${u.years?u.years+" سنين":"كاش"} / ${nf(u.monthly)}`).join(" · ")||"—";
+async function saveP(){
+ if(!pName.value.trim()){alert("اكتب اسم المشروع");return}
+ const data={devId:pDev.value,name:pName.value.trim(),area:pArea.value,tier:pTier.value,loc:pLoc.value.trim(),date:pDate.value.trim(),note:pNote.value.trim(),units:readUnits()},sales=pSales.value.trim();
+ try{
+ const media=await readMedia();
+ if(!editId){const cnt={mediaM:media.filter(x=>x.kind=="master").length,mediaU:media.filter(x=>x.kind=="unit").length};const id=await B.add("projects",null,{...data,...cnt,createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});
+  await B.add("projSecrets",id,{sales,createdByUid:ME.uid});await writeMedia(id,media,ME.uid);area=data.area;toast("اتضاف المشروع")}
+ else if(isAdmin()){await B.set("projects",editId,data);await B.add("projSecrets",editId,{sales,createdByUid:(PSEC[editId]&&PSEC[editId].createdByUid)||(PROJ.find(x=>x.id==editId)||{}).createdByUid||ME.uid});if(media.length){const c=await writeMedia(editId,media,ME.uid),o=PROJ.find(x=>x.id==editId);await B.set("projects",editId,{mediaM:(o.mediaM||0)+c.m,mediaU:(o.mediaU||0)+c.u})}toast("اتحفظ")}
+ else{const old=PROJ.find(x=>x.id==editId),ch={};
+  for(const k of Object.keys(data)){const a=JSON.stringify(old[k]),b=JSON.stringify(data[k]);if(a!==b)ch[k]={old:fmt(k,old[k]),new:fmt(k,data[k]),raw:data[k]}}
+  const os=(PSEC[editId]&&PSEC[editId].sales)||"";if(os!==sales)ch.sales={old:os||"—",new:sales||"—",raw:sales};
+  if(!Object.keys(ch).length&&!media.length){toast("مفيش تغيير");closeM("mForm");return}
+  if(media.length)ch.media={old:"—",new:`${media.length} صورة جديدة`,raw:media};
+  await B.add("projRequests",null,{kind:"project",targetId:editId,targetName:old.name,byUid:ME.uid,byName:ME.name||ME.username,status:"pending",changes:ch,ts:Date.now()});toast("الطلب اتبعت للمدير")}
+ closeM("mForm")}catch(e){alert("الصلاحيات منعت العملية")}}
+function fmt(k,v){if(k=="units")return unitTxt(v);if(k=="area")return AREAS[v]||v;if(k=="tier")return TIERS[v]||v;if(k=="devId")return devName(v);return v===undefined||v===""?"—":String(v)}
+async function delP(){if(confirm("تحذف المشروع؟")){await B.del("projects",editId);await B.del("projSecrets",editId);closeM("mForm")}}
+/* ---------- developer form ---------- */
+function addS(x){x=x||{};const d=document.createElement("div");d.className="sr";d.innerHTML=`<input placeholder="اسم السيلز" value="${esc(x.name||"")}"><input placeholder="التليفون" inputmode="tel" style="direction:ltr" value="${esc(x.phone||"")}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("dSales").appendChild(d)}
+function openDev(id){editDevId=id||null;const d=id?DEVS.find(x=>x.id==id):{name:"",phone:""},sec=id&&DSEC[id]?DSEC[id].sales||[]:[];
+ $("dTitle").textContent=id?(isAdmin()?"تعديل مطور":"طلب تعديل مطور"):"مطور جديد";$("dNote").style.display=id&&!isAdmin()?"block":"none";
+ dName.value=d.name;dPhone.value=d.phone||"";$("dSales").innerHTML="";(sec.length?sec:[{}]).forEach(addS);$("mDev").classList.add("on")}
+async function saveDev(){const n=dName.value.trim();if(!n){alert("اكتب اسم المطور");return}
+ const sales=[...document.querySelectorAll("#dSales .sr")].map(r=>{const i=r.querySelectorAll("input");return{name:i[0].value.trim(),phone:i[1].value.trim()}}).filter(x=>x.name||x.phone),phone=dPhone.value.trim();
+ try{
+ if(!editDevId){const id=await B.add("projDevs",null,{name:n,phone,createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});await B.add("projDevSecrets",id,{sales,createdByUid:ME.uid});toast("اتضاف المطور")}
+ else if(isAdmin()){await B.set("projDevs",editDevId,{name:n,phone});const d=DEVS.find(x=>x.id==editDevId);await B.add("projDevSecrets",editDevId,{sales,createdByUid:(DSEC[editDevId]&&DSEC[editDevId].createdByUid)||d.createdByUid||ME.uid});toast("اتحفظ")}
+ else{const d=DEVS.find(x=>x.id==editDevId),ch={},os=DSEC[editDevId]?DSEC[editDevId].sales||[]:[];
+  if(d.name!==n)ch.name={old:d.name,new:n,raw:n};if((d.phone||"")!==phone)ch.phone={old:d.phone||"—",new:phone||"—",raw:phone};
+  const st=a=>a.map(x=>x.name+": "+x.phone).join(" · ")||"—";if(st(os)!==st(sales))ch.salesTeam={old:st(os),new:st(sales),raw:sales};
+  if(!Object.keys(ch).length){toast("مفيش تغيير");closeM("mDev");return}
+  await B.add("projRequests",null,{kind:"dev",targetId:editDevId,targetName:d.name,byUid:ME.uid,byName:ME.name||ME.username,status:"pending",changes:ch,ts:Date.now()});toast("الطلب اتبعت للمدير")}
+ closeM("mDev")}catch(e){alert("الصلاحيات منعت العملية")}}
+async function hideDev(id){const d=DEVS.find(x=>x.id==id);await B.set("projDevs",id,{hidden:!d.hidden});toast(d.hidden?"اتظهر":"اتخفى")}
+async function delDev(id){const d=DEVS.find(x=>x.id==id),ps=PROJ.filter(p=>p.devId==id);
+ if(!confirm(`تمسح ${d.name} نهائيا؟ (و${ps.length} مشروع تابعين له)`))return;
+ if(!confirm("متأكد؟ مفيش رجعة."))return;
+ for(const p of ps){await B.del("projects",p.id);await B.del("projSecrets",p.id)}await B.del("projDevs",id);await B.del("projDevSecrets",id);toast("اتمسح")}
+/* ---------- requests ---------- */
+function openReqs(keep){const adm=isAdmin();$("rTitle").textContent=adm?"طلبات التعديل":"طلباتي للتعديل";
+ const L=adm?REQS:REQS;
+ $("rList").innerHTML=L.length?L.map(r=>`<div class="req"><div><b>${esc(r.targetName)}</b> <span class="st ${r.status}">${{pending:"مستني المدير",approved:"اتوافق",rejected:"اترفض"}[r.status]}</span></div>
+ ${adm?`<div class="who">من: ${esc(r.byName)} · ${new Date(r.ts).toLocaleString("ar-EG")}</div>`:""}
+ ${Object.entries(r.changes).map(([k,c])=>`<div class="df">${FL[k]||k}: <span class="old">${esc(c.old)}</span> ← <span class="new">${esc(c.new)}</span></div>`).join("")}
+ ${r.reason?`<div class="who">سبب الرفض: ${esc(r.reason)}</div>`:""}
+ ${adm&&r.status=="pending"?`<div class="row-act"><button class="pri" onclick="decide('${r.id}',1)">وافق وطبّق</button><button class="ic" onclick="decide('${r.id}',0)">ارفض</button></div>`:""}</div>`).join(""):'<div class="empty">مفيش طلبات</div>';
+ $("mReq").classList.add("on")}
+async function decide(id,ok){const r=REQS.find(x=>x.id==id);if(!r||r.status!="pending")return;
+ try{
+ if(ok){const c=r.changes;
+  if(r.kind=="project"){const upd={};for(const k of Object.keys(c))if(k!="sales"&&k!="media")upd[k]=c[k].raw;if(c.media){const cc=await writeMedia(r.targetId,c.media.raw,r.byUid),o=PROJ.find(x=>x.id==r.targetId)||{};upd.mediaM=(o.mediaM||0)+cc.m;upd.mediaU=(o.mediaU||0)+cc.u}if(Object.keys(upd).length)await B.set("projects",r.targetId,upd);
+   if(c.sales){const cb=(PROJ.find(x=>x.id==r.targetId)||{}).createdByUid||ME.uid;await B.add("projSecrets",r.targetId,{sales:c.sales.raw,createdByUid:cb})}}
+  else{const upd={};if(c.name)upd.name=c.name.raw;if(c.phone)upd.phone=c.phone.raw;if(Object.keys(upd).length)await B.set("projDevs",r.targetId,upd);
+   if(c.salesTeam){const cb=(DEVS.find(x=>x.id==r.targetId)||{}).createdByUid||ME.uid;await B.add("projDevSecrets",r.targetId,{sales:c.salesTeam.raw,createdByUid:cb})}}
+  await B.set("projRequests",id,{status:"approved",decidedBy:ME.name||ME.username,decidedAt:Date.now()});toast("اتطبق")}
+ else{const reason=prompt("سبب الرفض (اختياري)")||"";await B.set("projRequests",id,{status:"rejected",reason,decidedBy:ME.name||ME.username,decidedAt:Date.now()});toast("اترفض")}
+ }catch(e){alert("الصلاحيات منعت العملية")}}
+/* ---------- admin tools ---------- */
+function openTools(){$("mTools").classList.add("on")}
+function dl(name,txt,mime){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click()}
+function exportJ(){dl("projects.json",JSON.stringify({developers:DEVS.map(d=>({name:d.name,phone:d.phone,hidden:!!d.hidden,sales:(DSEC[d.id]||{}).sales||[],projects:PROJ.filter(p=>p.devId==d.id).map(p=>({name:p.name,area:p.area,tier:p.tier,loc:p.loc,date:p.date,note:p.note,sales:(PSEC[p.id]||{}).sales||"",units:p.units}))}))},null,1),"application/json")}
+function exportCSV(){const r=[["المطور","تليفون الشركة","المشروع","المنطقة","التسليم","الموقع","تاريخ التسليم","النوع","المساحة","السعر","المقدم","سنين التقسيط","القسط الشهري"]];
+ PROJ.forEach(p=>{const d=DEVS.find(x=>x.id==p.devId)||{};p.units.forEach(u=>r.push([d.name,d.phone,p.name,AREAS[p.area],TIERS[p.tier],p.loc,p.date,u.type,u.size,u.price,u.down,u.years,u.monthly]))});
+ dl("projects.csv","\ufeff"+r.map(x=>x.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")}
+async function importF(inp){const f=inp.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.developers)throw 0;let n=0;
+ for(const d of j.developers){const ex=DEVS.find(x=>norm(x.name)==norm(d.name));let id=ex&&ex.id;
+  if(!id){id=await B.add("projDevs",null,{name:d.name,phone:d.phone||"",hidden:!!d.hidden,createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});await B.add("projDevSecrets",id,{sales:d.sales||[],createdByUid:ME.uid})}
+  for(const p of d.projects||[]){const pid=await B.add("projects",null,{devId:id,name:p.name,area:p.area||"sokhna",tier:p.tier||"immediate",loc:p.loc||"",date:p.date||"",note:p.note||"",units:p.units||[],createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});await B.add("projSecrets",pid,{sales:p.sales||"",createdByUid:ME.uid});n++}}
+ toast(`اتضاف ${n} مشروع`);closeM("mTools")}catch(e){alert("الملف مش مفهوم")}}
+
+/* ---------- accounts (admin) + forced password change ---------- */
+let USERS=[],usub=null;
+const genPw=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789",b=crypto.getRandomValues(new Uint32Array(10));let s="";for(const x of b)s+=a[x%a.length];return s};
+function openUsers(){$("mUsers").classList.add("on");if(usub)usub();usub=B.sub("users","all",l=>{USERS=l;drawUsers()})}
+function drawUsers(){$("uList").innerHTML=USERS.sort((a,b)=>(a.role=="admin"?0:1)-(b.role=="admin"?0:1)||(a.name||"").localeCompare(b.name||"")).map(u=>`<div class="req"><b>${esc(u.name||u.username)}</b> <span class="tag">${esc(u.username)}</span> <span class="tag ${u.role=="admin"?"g":""}">${u.role=="admin"?"مدير":"موظف"}</span>${u.active===false?'<span class="st rejected">موقوف</span>':""}${u.mustChange?'<span class="st pending">لسه مغيّرش الباسورد</span>':""}
+ <div class="who">آخر ظهور: ${u.lastSeen?new Date(u.lastSeen).toLocaleString("ar-EG"):"لسه ما دخلش"}</div>
+ ${u.role!="admin"?`<div class="row-act"><button class="ic sm" onclick="resetPw('${u.uid||u.id}')">ريست الباسورد</button><button class="ic sm" onclick="toggleUser('${u.uid||u.id}')">${u.active===false?"تفعيل":"إيقاف"}</button></div>`:""}</div>`).join("")}
+async function createUser(){$("nuErr").textContent="";const u=g("nuUser").trim().toLowerCase(),nm=g("nuName").trim();
+ if(!/^[a-z0-9._-]{3,20}$/.test(u)){$("nuErr").textContent="اسم المستخدم حروف إنجليزي صغيرة وأرقام بس، من 3 لـ 20.";return}
+ if(!nm){$("nuErr").textContent="اكتب الاسم الكامل.";return}
+ if(USERS.some(x=>x.username==u)){$("nuErr").textContent="اسم المستخدم موجود قبل كدا (ممكن يكون حساب ليدز قديم).";return}
+ const pw=genPw();try{await B.createUser(u,nm,pw);showPw(nm,u,pw,"حساب جديد");$("nuName").value="";$("nuUser").value=""}catch(e){$("nuErr").textContent="معرفش أعمل الحساب: "+(e.code||e.message)}}
+async function resetPw(uid){const u=USERS.find(x=>(x.uid||x.id)==uid);if(!confirm(`تعمل ريست لباسورد ${u.name||u.username}؟`))return;const pw=genPw();
+ try{await B.resetPassword(u.username,pw);await B.set("users",uid,{mustChange:true});showPw(u.name||u.username,u.username,pw,"باسورد مؤقت جديد")}catch(e){alert("الريست ما نفعش: "+(e.message||e))}}
+async function toggleUser(uid){const u=USERS.find(x=>(x.uid||x.id)==uid);await B.set("users",uid,{active:u.active===false})}
+function showPw(nm,u,pw,kind){$("pwShow").innerHTML=`<div class="sample"><b>${kind}: ${esc(nm)}</b> (اليوزر <span class="num">${esc(u)}</span>)<br>الباسورد المؤقت: <b class="num" style="font-size:18px;user-select:all">${esc(pw)}</b><br><button class="ic sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${pw}');toast('اتنسخ')">نسخ</button> <span class="who">بيظهر مرة واحدة بس. ابعته للموظف بنفسك.</span></div>`}
+async function changePw(){const a=g("pw1"),b=g("pw2");$("pwErr").textContent="";if(a.length<6){$("pwErr").textContent="6 أحرف على الأقل.";return}if(a!==b){$("pwErr").textContent="الباسوردين مش زي بعض.";return}
+ try{await B.changeMyPassword(ME.uid,a);ME.mustChange=false;closeM("mPw");toast("اتغير الباسورد")}catch(e){$("pwErr").textContent=/recent-login/.test(String(e.code))?"اخرج وادخل تاني بالباسورد المؤقت وجرب.":"حصلت مشكلة، جرب تاني."}}
+
+/* ---------- media (master plan / unit photos), stored as small compressed images in Firestore ---------- */
+function shrink(file,max,q){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q))};im.onerror=rej;im.src=u})}
+async function readMedia(){const out=[],lim=isAdmin()||!editId?{n:12,m:1400,q:.72}:{n:2,m:1000,q:.6};
+ const fs=[...[...$("mMaster").files].map(f=>["master",f]),...[...$("mUnits").files].map(f=>["unit",f])];
+ if(fs.length>lim.n){alert(`أقصى عدد صور ${lim.n} في المرة`);throw "lim"}
+ for(const [k,f] of fs){const d=await shrink(f,lim.m,lim.q);if(d.length>900000){alert("صورة كبيرة زيادة");throw "big"}out.push({kind:k,data:d})}
+ return out}
+async function writeMedia(pid,items,by){let m=0,u=0;for(const it of items){await B.add("projMedia",null,{projectId:pid,kind:it.kind,data:it.data,createdByUid:by,ts:Date.now()});it.kind=="master"?m++:u++}return{m,u}}
+async function showGal(pid){const p=PROJ.find(x=>x.id==pid);$("gTitle").textContent=p.name;$("gBody").innerHTML='<div class="empty">بيحمّل...</div>';$("mGal").classList.add("on");
+ const l=await B.get("projMedia",{f:"projectId",v:pid});const sec=(t,k)=>{const a=l.filter(x=>x.kind==k);return a.length?`<h3 style="color:#0f4a3c;margin:6px 0">${t}</h3>`+a.map(x=>`<div><img src="${x.data}" style="width:100%;border-radius:10px;border:1px solid #ddd3bc">${isAdmin()?`<button class="ic sm" style="color:var(--bad);margin-top:4px" onclick="delMedia('${x.id}','${pid}','${k}')">مسح الصورة</button>`:""}</div>`).join(""):""};
+ $("gBody").innerHTML=sec("المخطط العام","master")+sec("صور الوحدات","unit")||'<div class="empty">مفيش صور</div>'}
+async function delMedia(id,pid,k){if(!confirm("تمسح الصورة؟"))return;await B.del("projMedia",id);const p=PROJ.find(x=>x.id==pid);await B.set("projects",pid,k=="master"?{mediaM:Math.max(0,(p.mediaM||0)-1)}:{mediaU:Math.max(0,(p.mediaU||0)-1)});showGal(pid)}
+</script>
+<script type="module">/* ---- backend: Firebase (real) or in-memory demo (#demo-admin / #demo-staff / #demo-big) ---- */
+const DEMO=location.hash.startsWith("#demo");
+let B;
+if(DEMO){
+ const store={users:[{id:"a1",uid:"a1",username:"omar",name:"عمر إسماعيل",role:"admin",active:true,lastSeen:Date.now()},{id:"u1",uid:"u1",username:"malak",name:"ملك مجدي",role:"sales",active:true,lastSeen:Date.now()-7200e3},{id:"u3",uid:"u3",username:"gergis",name:"جرجس",role:"sales",active:true,mustChange:true}],projDevs:[],projMedia:[],projects:[],projDevSecrets:[],projSecrets:[],projRequests:[]},L=[];let n=100,cb=null;
+ const emit=()=>L.forEach(l=>l.run());
+ const users={admin:{uid:"a1",username:"omar",name:"عمر إسماعيل",role:"admin"},staff:{uid:"u1",username:"malak",name:"ملك",role:"sales"}};
+ B={newId:()=>"d"+(n++),async get(c,sc){return store[c].filter(x=>x[sc.f]==sc.v)},
+  async createUser(u,nm,pw){store.users.push({id:"x"+n,uid:"x"+n++,username:u,name:nm,role:"sales",active:true,mustChange:true});emit()},async resetPassword(){},async changeMyPassword(){},
+  login:async()=>{},logout:async()=>{cb&&cb(null)},onAuth:f=>{cb=f;setTimeout(()=>f(location.hash.includes("staff")?users.staff:users.admin),0)},
+  sub(c,sc,f){const l={run:()=>f(store[c].filter(x=>sc=="all"||x[sc.f]==sc.v).map(x=>({...x})))};L.push(l);l.run();return()=>{L.splice(L.indexOf(l),1)}},
+  async add(c,id,d){id=id||B.newId();const i=store[c].findIndex(x=>x.id==id);if(i>=0)store[c][i]={...store[c][i],...d};else store[c].push({id,...d});emit();return id},
+  async set(c,id,d){const i=store[c].findIndex(x=>x.id==id);store[c][i]={...store[c][i],...d};emit()},
+  async del(c,id){store[c]=store[c].filter(x=>x.id!=id);emit()}};
+ /* seed */
+ const big=location.hash.includes("big"),names=["La Serena","Palmera","Tatweer","Dream Valley","Blue Bay","Marina Gate","Sky Hills","Golden Sands","Porto Ain","Ocean Park","Sun Rise","Eagle Hills","Coral Bay","Mountain View","Red Sea Co","Nile Dev","Zahra","Pearl","Oasis","Horizon","Lagoon","Cliff","Seashell","Sand Dune","Salt","Reef","Wave","Palm Hills","Royal","Crown","Elite","Prime","Vista","Atlas","Orion","Nova","Sail","Anchor","Harbor","Beacon"];
+ const list=big?names:names.slice(0,2);const areas=["sokhna","zafarana"],tiers=["immediate","near","far"];
+ list.forEach((nm,i)=>{const id="dv"+i;store.projDevs.push({id,name:nm+(i>1?" (مثال)":""),phone:"010000000"+String(i).padStart(2,"0"),createdByUid:i%2?"u1":"u2",ts:i});
+  store.projDevSecrets.push({id,sales:[{name:"سيلز مثال",phone:"01000000"+String(100+i)}],createdByUid:i%2?"u1":"u2"});
+  for(let k=0;k<(big?2+i%3:2);k++){const pid="p"+i+"_"+k;store.projects.push({id:pid,devId:id,name:"مشروع مثال "+(k+1),area:areas[(i+k)%2],tier:tiers[(i+k)%3],loc:"كيلو "+(20+i),date:"مثال",note:"بيانات وهمية للهيكل",createdByUid:"u2",ts:i,
+   units:[{type:"شاليه",size:80+k*20,price:1000000+i*10000,down:100000,years:k?0:5,monthly:k?0:15000},{type:"استوديو",size:50,price:600000,down:60000,years:6,monthly:8000}]});
+   store.projSecrets.push({id:pid,sales:k?"":"0100000"+(2000+i),createdByUid:"u2"})}});
+ /*DEMOIMG*/{const cv=document.createElement("canvas");cv.width=600;cv.height=340;const x=cv.getContext("2d");x.fillStyle="#d9cfae";x.fillRect(0,0,600,340);x.fillStyle="#0f4a3c";x.font="28px Cairo";x.fillText("master plan (demo)",160,170);const d=cv.toDataURL("image/jpeg",.7);store.projMedia.push({id:"m1",projectId:"p0_0",kind:"master",data:d},{id:"m2",projectId:"p0_0",kind:"unit",data:d});const p=store.projects.find(z=>z.id=="p0_0");p.mediaM=1;p.mediaU=1}
+ {const cv=document.createElement("canvas");cv.width=600;cv.height=340;const x=cv.getContext("2d");x.fillStyle="#d9cfae";x.fillRect(0,0,600,340);x.fillStyle="#0f4a3c";x.font="28px Cairo";x.fillText("master plan (demo)",160,170);const d=cv.toDataURL("image/jpeg",.7);store.projMedia.push({id:"m1",projectId:"p0_0",kind:"master",data:d},{id:"m2",projectId:"p0_0",kind:"unit",data:d});const p=store.projects.find(z=>z.id=="p0_0");p.mediaM=1;p.mediaU=1}
+ if(!big)store.projRequests.push({id:"r1",kind:"project",targetId:"p0_0",targetName:"مشروع مثال 1",byUid:"u1",byName:"ملك",status:"pending",ts:Date.now()-3600e3,changes:{units:{old:"شاليه 80م² / 1,000,000ج / مقدم 100,000 / 5 سنين / 15,000",new:"شاليه 90م² / 1,000,000ج / مقدم 100,000 / 5 سنين / 15,000",raw:[]}}},
+  {id:"r2",kind:"dev",targetId:"dv1",targetName:"Palmera",byUid:"u1",byName:"ملك",status:"approved",ts:Date.now()-86400e3,changes:{phone:{old:"01000000000",new:"01000000099",raw:""}}});
+ $("demoBar").style.display="block";$("demoBar").textContent="وضع تجريبي (بيانات وهمية في الذاكرة، مفيش اتصال بأي قاعدة بيانات)";
+}else{
+ const U="https://www.gstatic.com/firebasejs/13.4.0/";
+ B={_p:null,
+  async init(){const [a,au,fs]=await Promise.all([import(U+"firebase-app.js"),import(U+"firebase-auth.js"),import(U+"firebase-firestore.js")]);
+   this.a=a;this.au=au;this.fs=fs;const app=a.initializeApp({apiKey:"AIzaSyBx8B6XjQ6mMo3UR3bGVeRFh9ewohaQh-E",authDomain:"elaraby-leads.firebaseapp.com",projectId:"elaraby-leads",storageBucket:"elaraby-leads.firebasestorage.app",messagingSenderId:"325675912170",appId:"1:325675912170:web:15db2f199b6cea8d864"},"projects-app");
+   this.auth=au.getAuth(app);this.db=fs.getFirestore(app)},
+  async createUser(u,nm,pw){const {initializeApp}=B.a,au=B.au,fs=B.fs;let app2;try{app2=initializeApp(B.auth.app.options,"mk-"+Date.now());const a2=au.getAuth(app2);const c=await au.createUserWithEmailAndPassword(a2,u+"@elaraby-leads.app",pw);
+   await fs.setDoc(fs.doc(B.db,"users",c.user.uid),{username:u,name:nm,role:"sales",active:true,mustChange:true});await au.signOut(a2)}finally{}},
+  async resetPassword(u,pw){const tok=await B.auth.currentUser.getIdToken();const r=await fetch("https://script.google.com/macros/s/AKfycbxE1Iza3cResNnaxhfqDJIiokL0O-umUL_J00S384ksxcxHjavmRtSyLPl7oG00QyG6/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({mode:"resetPassword",idToken:tok,username:u+"@elaraby-leads.app",newPassword:pw})});const j=await r.json();if(!j||j.ok===false)throw new Error(j&&j.error==="forbidden"?"للمدير بس":"فشل");},
+  async changeMyPassword(uid,pw){await B.au.updatePassword(B.auth.currentUser,pw);await B.fs.updateDoc(B.fs.doc(B.db,"users",uid),{mustChange:false})},
+  async get(c,sc){const fs=B.fs,s=await fs.getDocs(fs.query(fs.collection(B.db,c),fs.where(sc.f,'==',sc.v)));return s.docs.map(d=>({id:d.id,...d.data()}))},
+  newId(){return this.fs.doc(this.fs.collection(this.db,"projects")).id},
+  login:(u,p)=>B.au.signInWithEmailAndPassword(B.auth,u+"@elaraby-leads.app",p),
+  logout:()=>B.au.signOut(B.auth),
+  onAuth(f){B.au.onAuthStateChanged(B.auth,async u=>{if(!u)return f(null);try{const s=await B.fs.getDoc(B.fs.doc(B.db,"users",u.uid));const d=s.exists()?s.data():null;if(!d||d.active===false){await B.au.signOut(B.auth);return f(null)}f({uid:u.uid,...d})}catch(e){await B.au.signOut(B.auth);f(null)}})},
+  sub(c,sc,f){const fs=B.fs;const q=sc=="all"?fs.collection(B.db,c):fs.query(fs.collection(B.db,c),fs.where(sc.f,"==",sc.v));return fs.onSnapshot(q,s=>f(s.docs.map(d=>({id:d.id,...d.data()}))),e=>console.warn(c,e.code))},
+  async add(c,id,d){const fs=B.fs;if(id){await fs.setDoc(fs.doc(B.db,c,id),d,{merge:true});return id}const r=await fs.addDoc(fs.collection(B.db,c),d);return r.id},
+  set:(c,id,d)=>B.fs.updateDoc(B.fs.doc(B.db,c,id),d),
+  del:(c,id)=>B.fs.deleteDoc(B.fs.doc(B.db,c,id))};
+}
+window.B=B;
+(async()=>{if(B.init)await B.init();B.onAuth(start)})();
+</script>
+</body></html>
