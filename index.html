@@ -120,7 +120,7 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <div class="panel"><div class="grid">
 <div style="grid-column:span 2"><label>بحث (مطور / مشروع / مكان)</label><input id="q" placeholder="اكتب أي حاجة..." oninput="render()"></div>
 <div><label>المطور</label><select id="fDev" onchange="render()"></select></div>
-<div><label>نوع الوحدة</label><select id="fType" onchange="render()"></select></div>
+<div><label>معاد التسليم</label><select id="fType" onchange="render()"><option value="">الكل</option><option value="immediate">تسليم فوري</option><option value="near">تسليم قريب</option><option value="far">تسليم بعيد</option></select></div>
 </div>
 <details style="margin-top:8px"><summary class="ic sm" style="display:inline-block;cursor:pointer">فلاتر المساحة والتقسيط</summary><div class="grid" style="margin-top:8px"><div><label>مساحة من (م²)</label><input id="aMin" type="number" oninput="render()"></div>
 <div><label>مساحة إلى (م²)</label><input id="aMax" type="number" oninput="render()"></div>
@@ -234,15 +234,14 @@ function render(){
  $("tierChips").innerHTML=[["","الكل"],...Object.entries(TIERS)].map(([k,v])=>`<div class="chip ${tier==k?'on':''}" onclick="tier='${k}';render()">${v} (${inA.filter(p=>!k||p.tier==k).length})</div>`).join("")+
   `<div class="sp"></div><div class="chip" onclick="setAll('open')">فتح الكل</div><div class="chip" onclick="setAll('closed')">قفل الكل</div>`+(isAdmin()?`<div class="chip ${showHidden?'on':''}" onclick="showHidden=!showHidden;render()">المخفية (${DEVS.filter(d=>d.hidden).length})</div>`:"");
  const devs=[...new Set(inA.map(p=>p.devId))].map(devName).sort(),types=[...new Set(inA.flatMap(p=>p.units.map(u=>u.type)))].sort();
- fill("fDev",devs,"كل المطورين");fill("fType",types,"كل الأنواع");
+ fill("fDev",devs,"كل المطورين");
  const q=norm(g("q")),dv=g("fDev"),ty=g("fType"),aMin=+g("aMin")||0,aMax=+g("aMax")||0,inst=g("fInst"),yMin=+g("yMin")||0,dMax=+g("dMax")||0,mMax=+g("mMax")||0;
- const hasU=aMin||aMax||inst||yMin||dMax||mMax||ty,filtering=hasU||q||dv||tier;
+ const hasU=aMin||aMax||inst||yMin||dMax||mMax,filtering=hasU||q||dv||tier||ty;
  const res=[];
  inA.forEach(p=>{
-  if(tier&&p.tier!=tier)return;const dn=devName(p.devId);if(dv&&dn!=dv)return;
+  if(tier&&p.tier!=tier)return;if(ty&&p.tier!=ty)return;const dn=devName(p.devId);if(dv&&dn!=dv)return;
   if(q&&!norm([dn,p.name,p.loc,p.note,p.date].join(" ")).includes(q))return;
   const us=p.units.filter(u=>{
-   if(ty&&u.type!=ty)return false;
    if(aMin&&u.size<aMin)return false;if(aMax&&u.size>aMax)return false;
    const hi=+u.years>0||+u.monthly>0;
    if(inst=="yes"&&!hi)return false;if(inst=="no"&&hi)return false;
@@ -283,8 +282,7 @@ function addU(u){u=u||{};const d=document.createElement("div");d.className="u";
  d.innerHTML=`<select>${UTYPES.map(t=>`<option ${t==u.type?"selected":""}>${t}</option>`).join("")}</select><input type="number" placeholder="مساحة م²" value="${esc(u.size)}"><input type="number" placeholder="السعر" value="${esc(u.price)}"><input type="number" placeholder="المقدم" value="${esc(u.down)}"><input type="number" placeholder="سنين" value="${esc(u.years)}"><input type="number" placeholder="قسط شهري" value="${esc(u.monthly)}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("uBox").appendChild(d)}
 function devFilter(){const q=norm(g("pDevQ")),cur=g("pDev");const l=DEVS.filter(d=>(!d.hidden||d.id==cur)&&(!q||norm(d.name).includes(q)||d.id==cur));$("pDev").innerHTML=l.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");if(l.some(d=>d.id==cur))$("pDev").value=cur;else if(q&&l.length)$("pDev").value=l[0].id}
 function openForm(id,devId){editId=id||null;
- if(!DEVS.length){toast("ضيف مطور الأول");openDev();return}
- const p=id?PROJ.find(x=>x.id==id):{devId:devId||DEVS[0].id,name:"",area,tier:tier||"immediate",loc:"",date:"",note:"",units:[{}]};
+ const p=id?PROJ.find(x=>x.id==id):{devId:devId||(DEVS[0]||{}).id||"",name:"",area,tier:tier||"immediate",loc:"",date:"",note:"",units:[{}]};
  $("pDevQ").value="";$("pDev").innerHTML=DEVS.filter(d=>!d.hidden||d.id==p.devId).map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");$("pDevQ").style.display=id?"none":"";
  $("pArea").innerHTML=Object.entries(AREAS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
  $("pTier").innerHTML=Object.entries(TIERS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
@@ -297,6 +295,7 @@ function openForm(id,devId){editId=id||null;
 function readUnits(){return [...document.querySelectorAll("#uBox .u")].map(r=>{const i=r.querySelectorAll("input,select");return{type:i[0].value,size:+i[1].value||0,price:+i[2].value||0,down:+i[3].value||0,years:+i[4].value||0,monthly:+i[5].value||0}}).filter(u=>u.size||u.price)}
 const unitTxt=us=>us.map(u=>`${u.type} ${u.size}م² / ${nf(u.price)}ج / مقدم ${nf(u.down)} / ${u.years?u.years+" سنين":"كاش"} / ${nf(u.monthly)}`).join(" · ")||"—";
 async function saveP(){
+ if(!pDev.value){alert("اختار المطور الأول (أو ضيف مطور جديد)");return}
  if(!pName.value.trim()){alert("اكتب اسم المشروع");return}
  const data={devId:pDev.value,name:pName.value.trim(),area:pArea.value,tier:pTier.value,loc:pLoc.value.trim(),date:pDate.value.trim(),note:pNote.value.trim(),units:readUnits()},sales=pSales.value.trim();
  try{
