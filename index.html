@@ -222,6 +222,7 @@ const FL={...Object.fromEntries([["devPerson","اسم المطور ومقر ال
 const g=i=>document.getElementById(i).value;
 const $=i=>document.getElementById(i);
 const norm=s=>(s||"").toString().toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\u064B-\u0652]/g,"");
+const fz=s=>norm(s).replace(/[\u0640\s\-_.,،()\/·•–]/g,"").replace(/[اويaeiouy]/g,"").replace(/(.)\1+/g,"$1");
 const nf=n=>n?Number(n).toLocaleString("en-US"):"-";
 const esc=s=>(s===undefined||s===null?"":s).toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
@@ -261,12 +262,12 @@ function render(){
   `<div class="sp"></div><div class="chip" onclick="setAll('open')">فتح الكل</div><div class="chip" onclick="setAll('closed')">قفل الكل</div>`+(isAdmin()?`<div class="chip ${showHidden?'on':''}" onclick="showHidden=!showHidden;render()">المخفية (${DEVS.filter(d=>d.hidden).length})</div>`:"");
  const devs=[...new Set(inA.map(p=>p.devId))].map(devName).sort(),types=[...new Set(inA.flatMap(p=>p.units.map(u=>u.type)))].sort();
  fill("fDev",devs,"كل المطورين");
- const q=norm(g("q")),dv=g("fDev"),ty=g("fType"),aMin=+g("aMin")||0,aMax=+g("aMax")||0,inst=g("fInst"),yMin=+g("yMin")||0,dMax=+g("dMax")||0,mMax=+g("mMax")||0;
+ const q0=g("q"),q=norm(q0),fq=fz(q0),dv=g("fDev"),ty=g("fType"),aMin=+g("aMin")||0,aMax=+g("aMax")||0,inst=g("fInst"),yMin=+g("yMin")||0,dMax=+g("dMax")||0,mMax=+g("mMax")||0;
  const hasU=aMin||aMax||inst||yMin||dMax||mMax,filtering=hasU||q||dv||tier||ty;
  const res=[];
  inA.forEach(p=>{
   if(tier&&p.tier!=tier)return;if(ty&&p.tier!=ty)return;const dn=devName(p.devId);if(dv&&dn!=dv)return;
-  if(q&&!norm([dn,p.name,p.loc,p.note,p.date,p.devPerson,p.address,p.history,p.land].join(" ")).includes(q))return;
+  if(q){const hay=[dn,p.name,p.loc,p.note,p.date,p.devPerson,p.address,p.history,p.land].join(" ");if(!(norm(hay).includes(q)||(fq&&fz(hay).includes(fq))))return;}
   const us=p.units.filter(u=>{
    if(aMin&&u.size<aMin)return false;if(aMax&&u.size>aMax)return false;
    const hi=+u.years>0||+u.monthly>0;
