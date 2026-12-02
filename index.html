@@ -267,7 +267,7 @@ function render(){
  const res=[];
  inA.forEach(p=>{
   if(tier&&p.tier!=tier)return;if(ty&&p.tier!=ty)return;const dn=devName(p.devId);if(dv&&dn!=dv)return;
-  if(q){const hay=[dn,p.name,p.loc,p.note,p.date,p.devPerson,p.address,p.history,p.land].join(" ");if(!(norm(hay).includes(q)||(fq&&fz(hay).includes(fq))))return;}
+  if(q){const hay=[dn,p.name,p.loc,p.note,p.date,p.devPerson,p.address,p.history,p.land].join(" ");if(!(norm(hay).includes(q)||(fq.length>=4&&fz(hay).includes(fq))))return;}
   const us=p.units.filter(u=>{
    if(aMin&&u.size<aMin)return false;if(aMax&&u.size>aMax)return false;
    const hi=+u.years>0||+u.monthly>0;
