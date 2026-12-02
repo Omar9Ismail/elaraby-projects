@@ -135,7 +135,7 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <button class="ic" onclick="openDev()">＋ مطور</button>
 <button class="ic" id="reqBtn" onclick="openReqs()">طلبات</button>
 <button class="ic" id="toolsBtn" onclick="openTools()">⚙</button>
-<button class="ic" onclick="B.logout()">خروج</button>
+<button class="ic" onclick="openMe()">📞 رقمي</button><button class="ic" onclick="B.logout()">خروج</button>
 </header>
 <main>
 <div class="tabs" id="areaTabs"></div>
@@ -206,6 +206,7 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <div class="err" id="nuErr"></div><button class="pri" onclick="createUser()">إنشاء حساب موظف</button>
 <div class="who" style="margin-top:6px">الباسورد بيتولد لوحده ويظهرلك مرة واحدة، والموظف لازم يغيره أول دخول.</div></div>
 <div id="uList"></div><button class="ic" onclick="closeM('mUsers')">إغلاق</button></div></div>
+<div class="modal" id="mMe"><div class="box"><h2>رقم تليفوني</h2><p class="who">الرقم ده بيظهر على كارت الصورة اللي بتبعته للعميل، جنب اسمك.</p><input id="mePh" type="tel" inputmode="tel" placeholder="رقم التليفون (مثال: 01012345678)" style="direction:ltr;margin-bottom:8px"><div class="err" id="meErr"></div><div style="display:flex;gap:8px"><button class="pri" onclick="saveMe()">حفظ</button><button class="ic" onclick="closeM('mMe')">إلغاء</button></div></div></div>
 <div class="modal" id="mPw"><div class="box"><h2>غيّر الباسورد</h2><p class="who">لازم تختار باسورد جديد قبل ما تكمل.</p>
 <input id="pw1" type="password" placeholder="الباسورد الجديد (6 أحرف على الأقل)" style="direction:ltr;margin-bottom:8px"><input id="pw2" type="password" placeholder="تأكيد الباسورد" style="direction:ltr">
 <div class="err" id="pwErr"></div><button class="pri" onclick="changePw()">حفظ</button></div></div>
@@ -295,6 +296,8 @@ function devBox(d){const sec=devSales(d),ss=sec?sec.map(x=>`<span class="tag g">
  return `<div class="dphones">${d.phone?`تليفون الشركة: <span class="num">${esc(d.phone)}</span>`:""}${ss?`<div class="meta">🔒 ${ss}</div>`:""}<div class="row-act">${btn}</div></div>`}
 
 const TSH={devPerson:"المطور",address:"العنوان",history:"سابقة الأعمال",land:"المساحة",plans:"خطط الدفع",services:"الخدمات",consultant:"الاستشاري",maint:"الصيانة",cash:"خصم الكاش",note:"ملاحظات"},TABSEL={};
+const fPlan=p=>{const l=String(p.plans||"").split("\n").map(x=>x.trim()).filter(Boolean);return l[0]?l[0].split(/[;؛]/)[0].trim().slice(0,120):""};
+const pcOf=u=>(+u.price&&+u.down)?Math.round(u.down/u.price*1000)/10:0;
 function cardTabs(p,unitsHtml){
  const tabs=[["units","الوحدات",unitsHtml]];
  {const inf=PF1.filter(([k])=>p[k]&&String(p[k]).trim());if(inf.length)tabs.push(["info","بيانات المشروع",`<div class="pinfo">${pfB(p,inf)}</div>`]);}
@@ -307,7 +310,7 @@ function ptab(el,pid,k){TABSEL[pid]=k;const c=el.closest(".card");c.querySelecto
 function card({p,us}){
  const tc=p.tier=="immediate"?"imm":p.tier=="far"?"far":"",sl=PSEC[p.id]&&PSEC[p.id].sales;
  return `<div class="card"><h3>${esc(p.name)}</h3><div class="meta"><span class="tag ${tc}">${TIERS[p.tier]}</span><span class="tag g">${AREAS[p.area]}</span>${p.loc?`<span class="tag">${esc(p.loc)}</span>`:""}${p.date?`<span class="tag">التسليم: ${esc(p.date)}</span>`:""}${sl?`<span class="tag g">🔒 سيلز: <span class="num">${esc(sl)}</span></span>`:""}</div>
- ${cardTabs(p,`<div class="ul">${us.map(u=>`<div class="uc"><div class="uh"><b>${esc(u.type)}</b><span class="num">${nf(u.size)} م²</span></div>${u.desc?`<div class="ud">${esc(u.desc)}</div>`:""}<div class="ug"><div><i>السعر</i><span class="num">${nf(u.price)}</span></div><div><i>المقدم</i><span class="num">${nf(u.down)}</span></div><div><i>المدة</i><span>${+u.years?u.years+" سنين":"كاش"}</span></div><div><i>القسط الشهري</i><span class="num">${nf(u.monthly)}</span></div></div><button class="ic sm" style="margin-top:6px" onclick="saveImg('${p.id}',${p.units.indexOf(u)})">🖼 حفظ الوحدة كصورة</button></div>`).join("")}</div>`)}
+ ${cardTabs(p,`<div class="ul">${us.map(u=>`<div class="uc"><div class="uh"><b>${esc(u.type)}</b><span class="num">${nf(u.size)} م²</span></div>${u.desc?`<div class="ud">${esc(u.desc)}</div>`:""}<div class="ug"><div><i>السعر</i><span class="num">${nf(u.price)}</span></div><div><i>المقدم${pcOf(u)?" ("+pcOf(u)+"%)":""}</i><span class="num">${nf(u.down)}</span></div><div><i>المدة</i><span>${+u.years?u.years+" سنين":"كاش"}</span></div><div><i>القسط الشهري</i><span class="num">${nf(u.monthly)}</span></div></div>${fPlan(p)?`<div class="ud">الخطة الأصلية في ملف المطور: ${esc(fPlan(p))} · باقي الخطط في تبويب خطط الدفع</div>`:""}<button class="ic sm" style="margin-top:6px" onclick="saveImg('${p.id}',${p.units.indexOf(u)})">🖼 حفظ الوحدة كصورة</button></div>`).join("")}</div>`)}
  <div class="row-act"><button class="ic sm" onclick="saveImg('${p.id}',-1)">🖼 حفظ كصورة</button>${p.mediaM?`<button class="ic sm" onclick="showGal('${p.id}')">🗺 المخطط العام (${p.mediaM})</button>`:""}${p.mediaU?`<button class="ic sm" onclick="showGal('${p.id}')">📷 صور الوحدات (${p.mediaU})</button>`:""}<button class="ic sm" onclick="openForm('${p.id}')">${isAdmin()?"تعديل":"اطلب تعديل"}</button>${isAdmin()?`<button class="ic sm" onclick="moveProj('${p.id}')">نقل لـ ${AREAS[p.area=="zafarana"?"sokhna":"zafarana"]}</button>`:""}</div></div>`}
 const otherArea=()=>area=="zafarana"?"sokhna":"zafarana";
 async function moveProj(id){const p=PROJ.find(x=>x.id==id);if(!p||!isAdmin())return;const to=p.area=="zafarana"?"sokhna":"zafarana";try{await B.set("projects",id,{area:to});toast("اتنقل لـ "+AREAS[to])}catch(e){alert("الصلاحيات منعت العملية")}}
@@ -457,7 +460,7 @@ async function saveImg(pid,ui){
  try{await Promise.all([document.fonts.load("700 30px Cairo"),document.fonts.load("400 30px Cairo")])}catch(e){}
  const logo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="Elaraby.png"});
  const W=1080,P=56,R=W-P,IW=W-2*P,F="Cairo,Tahoma,sans-serif";
- const d=DEVS.find(x=>x.id==p.devId)||{},sl=PSEC[p.id]&&PSEC[p.id].sales,me=(ME&&(ME.name||ME.username))||"";
+ const d=DEVS.find(x=>x.id==p.devId)||{},sl=PSEC[p.id]&&PSEC[p.id].sales,me=((ME&&(ME.name||ME.username))||"").replace(/\s*[\(（]\s*المدير\s*[\)）]\s*/g," ").trim();
  const us=(ui>=0&&p.units&&p.units[ui])?[p.units[ui]]:(p.units||[]);
  const G="#b8923a",N="#0f4a3c",M="#6b6b5e",INK="#1d2b26";
  const meta=[TIERS[p.tier],AREAS[p.area],p.loc,p.date?"التسليم: "+p.date:""].filter(Boolean).join("  •  ");
@@ -472,9 +475,10 @@ async function saveImg(pid,ui){
   if(d.name){c.font="400 34px "+F;y+=6;if(go)tx("المطور: "+d.name,34,"400",INK,R,y+30);y+=44}
   if(meta){c.font="400 30px "+F;for(const l of wrapL(c,meta,IW)){y+=40;if(go)tx(l,30,"400",M,R,y)}y+=10}
   if(p.address){c.font="400 30px "+F;for(const l of wrapL(c,"العنوان: "+p.address,IW)){y+=40;if(go)tx(l,30,"400",M,R,y)}y+=6}
+  for(const [k,t] of PFK){const v=p[k]&&String(p[k]).trim();if(!v)continue;y+=22;if(go){c.strokeStyle="#ddd3bc";c.lineWidth=2;c.beginPath();c.moveTo(P,y);c.lineTo(R,y);c.stroke()}y+=8;c.font="700 28px "+F;y+=36;if(go)tx(t,28,"700",G,R,y);c.font="400 30px "+F;for(const l of wrapL(c,v,IW)){y+=42;if(go)tx(l,30,"400",INK,R,y)}}
   y+=24;
   for(const u of us){
-   c.font="400 30px "+F;const dl=u.desc?wrapL(c,u.desc,IW-60):[];
+   c.font="400 30px "+F;const dl=(u.desc?wrapL(c,u.desc,IW-60):[]).concat(fPlan(p)?wrapL(c,"الخطة الأصلية: "+fPlan(p),IW-60):[]);
    const h=84+dl.length*42+(dl.length?8:0)+2*104+30;
    if(go){c.fillStyle="#fffdf6";c.strokeStyle="#e4d3a3";c.lineWidth=3;c.beginPath();c.roundRect(P,y,IW,h,22);c.fill();c.stroke();c.fillStyle=G;c.fillRect(R-8,y+22,8,h-44)}
    let yy=y+58;
@@ -482,13 +486,13 @@ async function saveImg(pid,ui){
    yy+=6;
    dl.forEach(l=>{yy+=42;if(go)tx(l,30,"400",M,R-30,yy)});
    yy+=26;
-   const cells=[["السعر",nf(u.price)+(+u.price?" ج":"")],["المقدم",nf(u.down)+(+u.down?" ج":"")],["المدة",+u.years?u.years+" سنين":"كاش"],["القسط الشهري",+u.monthly?nf(u.monthly)+" ج":"-"]];
+   const cells=[["السعر",nf(u.price)+(+u.price?" ج":"")],["المقدم"+(pcOf(u)?" ("+pcOf(u)+"%)":""),nf(u.down)+(+u.down?" ج":"")],["المدة",+u.years?u.years+" سنين":"كاش"],["القسط الشهري",+u.monthly?nf(u.monthly)+" ج":"-"]];
    const cw=(IW-60)/2;
    cells.forEach((q,i)=>{const col=i%2,row=(i/2)|0,x=R-30-col*cw,cy=yy+row*104;if(go){tx(q[0],26,"400",M,x,cy+28);tx(q[1],40,"700",i==3?G:INK,x,cy+76)}});
    y+=h+22;
   }
   y+=10;
-  if(sl||me){const bh=(me?64:0)+(sl?64:0)+36;if(go){c.fillStyle=N;c.beginPath();c.roundRect(P,y,IW,bh,22);c.fill();let by=y+22;if(me){by+=48;tx("مسؤول المبيعات: "+me,38,"700","#fff",R-30,by);by+=16}if(sl){by+=48;tx("للحجز والاستفسار: "+sl,38,"700","#e9d9a8",R-30,by)}}y+=bh+20}
+  if(me){const ph=(ME&&ME.phone)||"",bh=64+(ph?64:0)+36;if(go){c.fillStyle=N;c.beginPath();c.roundRect(P,y,IW,bh,22);c.fill();let by=y+22;by+=48;tx("مسؤول المبيعات: "+me,38,"700","#fff",R-30,by);if(ph){by+=64;tx("للتواصل والحجز: "+ph,38,"700","#e9d9a8",R-30,by)}}y+=bh+20}
   if(go){tx("الأسعار والتفاصيل استرشادية وقابلة للتغيير. العربي للمشاريع",24,"400",M,R,y+36)}
   y+=80;return y;
  }
@@ -508,6 +512,10 @@ async function saveImg(pid,ui){
   window.__imgH=H;
  },"image/png");
 }
+
+function openMe(){$("mePh").value=(ME&&ME.phone)||"";$("meErr").textContent="";$("mMe").classList.add("on")}
+async function saveMe(){const v=$("mePh").value.replace(/[\s\-]/g,"").trim();if(v&&!/^[+0-9]{8,15}$/.test(v)){$("meErr").textContent="اكتب رقم صح (أرقام بس)";return}
+ try{await B.set("users",ME.uid,{phone:v});ME.phone=v;closeM("mMe");toast(v?"اتحفظ رقمك":"اتمسح رقمك")}catch(e){$("meErr").textContent="حصلت مشكلة، جرب تاني."}}
 </script>
 <script type="module">/* ---- backend: Firebase (real) or in-memory demo (#demo-admin / #demo-staff / #demo-big) ---- */
 const DEMO=location.hash.startsWith("#demo");
