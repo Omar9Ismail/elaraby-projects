@@ -106,6 +106,10 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 .imgov{position:fixed;inset:0;background:#000a;z-index:99;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px}
 .imgbox{background:#fffdf6;border-radius:14px;padding:10px;max-width:520px;width:100%}.imgbox img{width:100%;border-radius:8px;display:block}
 .imgact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.imgh{font-size:12px;color:var(--mut);margin-top:6px}
+
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.pt{font-family:inherit;font-size:13px;padding:6px 12px;border-radius:18px;border:1px solid #d9c98f;background:#fffdf6;color:var(--ink,#1d2b26);cursor:pointer}.pt.on{background:#0f4a3c;color:#fff;border-color:#0f4a3c}
+.pp .pf{margin-top:8px}
+.pinfo .pf{border-bottom:1px solid #ddd3bc;padding:4px 0 10px;margin:8px 0}.pinfo .pf:last-child{border-bottom:0}.pinfo .pf div{color:var(--ink,#1d2b26);font-size:14px}
 </style></head><body>
 <div id="demoBar" class="demo" style="display:none"></div>
 <div id="loginView" class="login" style="display:none">
@@ -283,12 +287,21 @@ const devSales=d=>(d&&d.salesTeam)||(d&&DSEC[d.id]&&DSEC[d.id].sales)||[];
 function devBox(d){const sec=devSales(d),ss=sec?sec.map(x=>`<span class="tag g">${esc(x.name)}: <span class="num">${esc(x.phone)}</span></span>`).join(" "):"";
  const btn=`<button class="pri sm" style="padding:5px 12px" onclick="openForm(null,'${d.id}')">＋ مشروع لـ ${esc(d.name)}</button> <button class="ic sm" onclick="openDev('${d.id}')">${isAdmin()?"تعديل المطور":"اطلب تعديل"}</button>`+(isAdmin()?` <button class="ic sm" onclick="hideDev('${d.id}')">${d.hidden?"إظهار":"إخفاء"}</button> <button class="ic sm" onclick="moveDev('${d.id}')">نقل لـ ${AREAS[otherArea()]}</button> <button class="ic sm" style="color:var(--bad)" onclick="delDev('${d.id}')">حذف</button>`:"");
  return `<div class="dphones">${d.phone?`تليفون الشركة: <span class="num">${esc(d.phone)}</span>`:""}${ss?`<div class="meta">🔒 ${ss}</div>`:""}<div class="row-act">${btn}</div></div>`}
+
+const TSH={devPerson:"المطور",address:"العنوان",history:"سابقة الأعمال",land:"المساحة",plans:"خطط الدفع",services:"الخدمات",consultant:"الاستشاري",maint:"الصيانة",cash:"خصم الكاش",note:"ملاحظات"},TABSEL={};
+function cardTabs(p,unitsHtml){
+ const tabs=[["units","الوحدات",unitsHtml]];
+ {const inf=PF1.filter(([k])=>p[k]&&String(p[k]).trim());if(inf.length)tabs.push(["info","بيانات المشروع",`<div class="pinfo">${pfB(p,inf)}</div>`]);}
+ PF2.forEach(([k,t])=>{if(p[k]&&String(p[k]).trim())tabs.push([k,TSH[k],`<div class="pf"><b>${t}</b><div>${esc(p[k])}</div></div>`])});
+ if(p.note&&String(p.note).trim())tabs.push(["note","ملاحظات",`<div class="pf"><b>ملاحظات</b><div>${esc(p.note)}</div></div>`]);
+ const cur=tabs.some(t=>t[0]==TABSEL[p.id])?TABSEL[p.id]:"units";
+ if(tabs.length==1)return unitsHtml;
+ return `<div class="ptabs">${tabs.map(t=>`<button class="pt ${t[0]==cur?"on":""}" data-k="${t[0]}" onclick="ptab(this,'${p.id}','${t[0]}')">${t[1]}</button>`).join("")}</div>`+tabs.map(t=>`<div class="pp" data-k="${t[0]}" style="display:${t[0]==cur?"block":"none"}">${t[2]}</div>`).join("")}
+function ptab(el,pid,k){TABSEL[pid]=k;const c=el.closest(".card");c.querySelectorAll(".pt").forEach(x=>x.classList.toggle("on",x.dataset.k==k));c.querySelectorAll(".pp").forEach(x=>x.style.display=x.dataset.k==k?"block":"none")}
 function card({p,us}){
  const tc=p.tier=="immediate"?"imm":p.tier=="far"?"far":"",sl=PSEC[p.id]&&PSEC[p.id].sales;
  return `<div class="card"><h3>${esc(p.name)}</h3><div class="meta"><span class="tag ${tc}">${TIERS[p.tier]}</span><span class="tag g">${AREAS[p.area]}</span>${p.loc?`<span class="tag">${esc(p.loc)}</span>`:""}${p.date?`<span class="tag">التسليم: ${esc(p.date)}</span>`:""}${sl?`<span class="tag g">🔒 سيلز: <span class="num">${esc(sl)}</span></span>`:""}</div>
- ${pfB(p,PF1)}${p.note?`<div class="pf"><b>ملاحظات</b><div>${esc(p.note)}</div></div>`:""}
- <div class="ul">${us.map(u=>`<div class="uc"><div class="uh"><b>${esc(u.type)}</b><span class="num">${nf(u.size)} م²</span></div>${u.desc?`<div class="ud">${esc(u.desc)}</div>`:""}<div class="ug"><div><i>السعر</i><span class="num">${nf(u.price)}</span></div><div><i>المقدم</i><span class="num">${nf(u.down)}</span></div><div><i>المدة</i><span>${+u.years?u.years+" سنين":"كاش"}</span></div><div><i>القسط الشهري</i><span class="num">${nf(u.monthly)}</span></div></div><button class="ic sm" style="margin-top:6px" onclick="saveImg('${p.id}',${p.units.indexOf(u)})">🖼 حفظ الوحدة كصورة</button></div>`).join("")}</div>
- ${pfB(p,PF2)}
+ ${cardTabs(p,`<div class="ul">${us.map(u=>`<div class="uc"><div class="uh"><b>${esc(u.type)}</b><span class="num">${nf(u.size)} م²</span></div>${u.desc?`<div class="ud">${esc(u.desc)}</div>`:""}<div class="ug"><div><i>السعر</i><span class="num">${nf(u.price)}</span></div><div><i>المقدم</i><span class="num">${nf(u.down)}</span></div><div><i>المدة</i><span>${+u.years?u.years+" سنين":"كاش"}</span></div><div><i>القسط الشهري</i><span class="num">${nf(u.monthly)}</span></div></div><button class="ic sm" style="margin-top:6px" onclick="saveImg('${p.id}',${p.units.indexOf(u)})">🖼 حفظ الوحدة كصورة</button></div>`).join("")}</div>`)}
  <div class="row-act"><button class="ic sm" onclick="saveImg('${p.id}',-1)">🖼 حفظ كصورة</button>${p.mediaM?`<button class="ic sm" onclick="showGal('${p.id}')">🗺 المخطط العام (${p.mediaM})</button>`:""}${p.mediaU?`<button class="ic sm" onclick="showGal('${p.id}')">📷 صور الوحدات (${p.mediaU})</button>`:""}<button class="ic sm" onclick="openForm('${p.id}')">${isAdmin()?"تعديل":"اطلب تعديل"}</button>${isAdmin()?`<button class="ic sm" onclick="moveProj('${p.id}')">نقل لـ ${AREAS[p.area=="zafarana"?"sokhna":"zafarana"]}</button>`:""}</div></div>`}
 const otherArea=()=>area=="zafarana"?"sokhna":"zafarana";
 async function moveProj(id){const p=PROJ.find(x=>x.id==id);if(!p||!isAdmin())return;const to=p.area=="zafarana"?"sokhna":"zafarana";try{await B.set("projects",id,{area:to});toast("اتنقل لـ "+AREAS[to])}catch(e){alert("الصلاحيات منعت العملية")}}
