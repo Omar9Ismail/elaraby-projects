@@ -135,7 +135,7 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <button class="ic" onclick="openDev()">＋ مطور</button>
 <button class="ic" id="reqBtn" onclick="openReqs()">طلبات</button>
 <button class="ic" id="toolsBtn" onclick="openTools()">⚙</button>
-<button class="ic" onclick="openMe()">📞 رقمي</button><button class="ic" onclick="B.logout()">خروج</button>
+<button class="ic" onclick="B.logout()">خروج</button>
 </header>
 <main>
 <div class="tabs" id="areaTabs"></div>
@@ -206,7 +206,6 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <div class="err" id="nuErr"></div><button class="pri" onclick="createUser()">إنشاء حساب موظف</button>
 <div class="who" style="margin-top:6px">الباسورد بيتولد لوحده ويظهرلك مرة واحدة، والموظف لازم يغيره أول دخول.</div></div>
 <div id="uList"></div><button class="ic" onclick="closeM('mUsers')">إغلاق</button></div></div>
-<div class="modal" id="mMe"><div class="box"><h2>رقم تليفوني</h2><p class="who">الرقم ده بيظهر على كارت الصورة اللي بتبعته للعميل، جنب اسمك.</p><input id="mePh" type="tel" inputmode="tel" placeholder="رقم التليفون (مثال: 01012345678)" style="direction:ltr;margin-bottom:8px"><div class="err" id="meErr"></div><div style="display:flex;gap:8px"><button class="pri" onclick="saveMe()">حفظ</button><button class="ic" onclick="closeM('mMe')">إلغاء</button></div></div></div>
 <div class="modal" id="mPw"><div class="box"><h2>غيّر الباسورد</h2><p class="who">لازم تختار باسورد جديد قبل ما تكمل.</p>
 <input id="pw1" type="password" placeholder="الباسورد الجديد (6 أحرف على الأقل)" style="direction:ltr;margin-bottom:8px"><input id="pw2" type="password" placeholder="تأكيد الباسورد" style="direction:ltr">
 <div class="err" id="pwErr"></div><button class="pri" onclick="changePw()">حفظ</button></div></div>
@@ -492,7 +491,7 @@ async function saveImg(pid,ui){
    y+=h+22;
   }
   y+=10;
-  if(me){const ph=(ME&&ME.phone)||"",bh=64+(ph?64:0)+36;if(go){c.fillStyle=N;c.beginPath();c.roundRect(P,y,IW,bh,22);c.fill();let by=y+22;by+=48;tx("مسؤول المبيعات: "+me,38,"700","#fff",R-30,by);if(ph){by+=64;tx("للتواصل والحجز: "+ph,38,"700","#e9d9a8",R-30,by)}}y+=bh+20}
+  if(me){const bh=(me?64:0)+36;if(go){c.fillStyle=N;c.beginPath();c.roundRect(P,y,IW,bh,22);c.fill();let by=y+22;if(me){by+=48;tx("مسؤول المبيعات: "+me,38,"700","#fff",R-30,by);by+=16}}y+=bh+20}
   if(go){tx("الأسعار والتفاصيل استرشادية وقابلة للتغيير. العربي للمشاريع",24,"400",M,R,y+36)}
   y+=80;return y;
  }
@@ -512,10 +511,6 @@ async function saveImg(pid,ui){
   window.__imgH=H;
  },"image/png");
 }
-
-function openMe(){$("mePh").value=(ME&&ME.phone)||"";$("meErr").textContent="";$("mMe").classList.add("on")}
-async function saveMe(){const v=$("mePh").value.replace(/[\s\-]/g,"").trim();if(v&&!/^[+0-9]{8,15}$/.test(v)){$("meErr").textContent="اكتب رقم صح (أرقام بس)";return}
- try{await B.set("users",ME.uid,{phone:v});ME.phone=v;closeM("mMe");toast(v?"اتحفظ رقمك":"اتمسح رقمك")}catch(e){$("meErr").textContent="حصلت مشكلة، جرب تاني."}}
 </script>
 <script type="module">/* ---- backend: Firebase (real) or in-memory demo (#demo-admin / #demo-staff / #demo-big) ---- */
 const DEMO=location.hash.startsWith("#demo");
