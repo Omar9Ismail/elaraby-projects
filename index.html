@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>العربي للمشاريع</title>
-<meta name="description" content="سجل مشاريع طريق السخنة والزعفرانة - العربي">
+<meta name="description" content="سجل مشاريع طريق السويس والزعفرانة - العربي">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="العربي للمشاريع">
-<meta property="og:description" content="سجل مشاريع طريق السخنة والزعفرانة: المطورين والمشاريع والوحدات في مكان واحد">
+<meta property="og:description" content="سجل مشاريع طريق السويس والزعفرانة: المطورين والمشاريع والوحدات في مكان واحد">
 <meta property="og:url" content="https://omar9ismail.github.io/elaraby-projects/">
 <meta property="og:image" content="https://omar9ismail.github.io/elaraby-projects/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -95,6 +95,8 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 @media(max-width:600px){header h1{font-size:16px}.dh b{font-size:15px}.tiers{gap:5px}.chip{padding:6px 10px;font-size:13px}}
 
 .soc{display:flex;justify-content:center;gap:12px;margin-top:12px}.soc a{width:38px;height:38px;border-radius:50%;background:#0f4a3c;color:#d4af37;display:flex;align-items:center;justify-content:center;border:1.5px solid #d4af37}.soc svg{width:20px;height:20px}
+
+.pf{margin:6px 0;font-size:13px;white-space:pre-line}.pf b{display:block;color:var(--gold2,#8a6d1f);font-size:12px;margin-bottom:1px}.pf div{color:var(--mut)}.ud{font-size:11px;color:var(--mut);white-space:normal}.units .u .udesc{grid-column:1/-1}
 </style></head><body>
 <div id="demoBar" class="demo" style="display:none"></div>
 <div id="loginView" class="login" style="display:none">
@@ -149,7 +151,7 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <div><label>تاريخ التسليم</label><input id="pDate"></div>
 <div><label>رقم سيلز المشروع 🔒</label><input id="pSales" inputmode="tel" style="direction:ltr"></div>
 </div>
-<div style="margin-top:8px"><label>ملاحظات</label><textarea id="pNote" rows="2"></textarea></div>
+<div class="grid" style="margin-top:8px"><div style="grid-column:1/-1"><label>اسم المطور ومقر الشركة (اختياري)</label><textarea id="p_devPerson" rows="2"></textarea></div><div style="grid-column:1/-1"><label>عنوان المشروع (اختياري)</label><textarea id="p_address" rows="2"></textarea></div><div style="grid-column:1/-1"><label>سابقة أعمال الشركة (اختياري)</label><textarea id="p_history" rows="2"></textarea></div><div style="grid-column:1/-1"><label>مساحة الأرض الكلية (اختياري)</label><textarea id="p_land" rows="2"></textarea></div><div style="grid-column:1/-1"><label>خطط الدفع (اختياري)</label><textarea id="p_plans" rows="2"></textarea></div><div style="grid-column:1/-1"><label>الخدمات الخاصة بالمشروع (اختياري)</label><textarea id="p_services" rows="2"></textarea></div><div style="grid-column:1/-1"><label>الاستشاري الهندسي (اختياري)</label><textarea id="p_consultant" rows="2"></textarea></div><div style="grid-column:1/-1"><label>نسبة الصيانة (اختياري)</label><textarea id="p_maint" rows="2"></textarea></div><div style="grid-column:1/-1"><label>خصم الكاش (اختياري)</label><textarea id="p_cash" rows="2"></textarea></div></div><div style="margin-top:8px"><label>ملاحظات</label><textarea id="pNote" rows="2"></textarea></div>
 <details style="margin-top:10px"><summary class="ic sm" style="display:inline-block;cursor:pointer">📎 صور ومخطط (اختياري)</summary>
 <div class="panel" style="margin-top:8px"><label>المخطط العام (لو المشروع لسه مبنيش)</label><input type="file" id="mMaster" accept="image/*" multiple>
 <label style="margin-top:8px">صور الوحدات (ديكور / تقسيم)</label><input type="file" id="mUnits" accept="image/*" multiple>
@@ -191,10 +193,12 @@ header .ic{padding:6px 10px;font-size:13px;white-space:nowrap}
 <div class="modal" id="mGal"><div class="box" style="max-width:820px"><h2 id="gTitle"></h2><div id="gBody" style="display:grid;gap:10px"></div><button class="ic" style="margin-top:10px" onclick="closeM('mGal')">إغلاق</button></div></div>
 <div id="toast"></div>
 
-<script>const AREAS={sokhna:"طريق السخنة",zafarana:"الزعفرانة"};
+<script>const AREAS={sokhna:"طريق السويس",zafarana:"الزعفرانة"};
 const TIERS={immediate:"تسليم فوري",near:"تسليم قريب",far:"تسليم بعيد"};
 const UTYPES=["شاليه","شقة","استوديو","دوبلكس","فيلا","تاون هاوس","توين هاوس","كابينة"];
-const FL={media:"صور / مخطط",name:"الاسم",devId:"المطور",area:"المنطقة",tier:"التسليم",loc:"الموقع",date:"تاريخ التسليم",note:"ملاحظات",units:"الوحدات",sales:"رقم سيلز المشروع",phone:"تليفون الشركة",salesTeam:"سيلز الشركة"};
+const PF1=[["devPerson","اسم المطور ومقر الشركة"],["address","عنوان المشروع"],["history","سابقة أعمال الشركة"],["land","مساحة الأرض الكلية"]],PF2=[["plans","خطط الدفع"],["services","الخدمات الخاصة بالمشروع"],["consultant","الاستشاري الهندسي"],["maint","نسبة الصيانة"],["cash","خصم الكاش"]],PFK=[...PF1,...PF2];
+const pfB=(p,l)=>l.filter(([k])=>p[k]&&String(p[k]).trim()).map(([k,t])=>`<div class="pf"><b>${t}</b><div>${esc(p[k])}</div></div>`).join("");
+const FL={...Object.fromEntries([["devPerson","اسم المطور ومقر الشركة"],["address","عنوان المشروع"],["history","سابقة أعمال الشركة"],["land","مساحة الأرض الكلية"],["plans","خطط الدفع"],["services","الخدمات الخاصة بالمشروع"],["consultant","الاستشاري الهندسي"],["maint","نسبة الصيانة"],["cash","خصم الكاش"]]),media:"صور / مخطط",name:"الاسم",devId:"المطور",area:"المنطقة",tier:"التسليم",loc:"الموقع",date:"تاريخ التسليم",note:"ملاحظات",units:"الوحدات",sales:"رقم سيلز المشروع",phone:"تليفون الشركة",salesTeam:"سيلز الشركة"};
 const g=i=>document.getElementById(i).value;
 const $=i=>document.getElementById(i);
 const norm=s=>(s||"").toString().toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\u064B-\u0652]/g,"");
@@ -242,7 +246,7 @@ function render(){
  const res=[];
  inA.forEach(p=>{
   if(tier&&p.tier!=tier)return;if(ty&&p.tier!=ty)return;const dn=devName(p.devId);if(dv&&dn!=dv)return;
-  if(q&&!norm([dn,p.name,p.loc,p.note,p.date].join(" ")).includes(q))return;
+  if(q&&!norm([dn,p.name,p.loc,p.note,p.date,p.devPerson,p.address,p.history,p.land].join(" ")).includes(q))return;
   const us=p.units.filter(u=>{
    if(aMin&&u.size<aMin)return false;if(aMax&&u.size>aMax)return false;
    const hi=+u.years>0||+u.monthly>0;
@@ -254,7 +258,7 @@ function render(){
   res.push({p,us:hasU?us:p.units})});
  const by={};res.forEach(r=>(by[r.p.devId]=by[r.p.devId]||[]).push(r));
  // developers with no projects in this view still listed when no filter
- if(!filtering)visDevs().forEach(d=>{if(!by[d.id]&&isAdmin())by[d.id]=[]});
+ if(!filtering)visDevs().forEach(d=>{if(!by[d.id]&&isAdmin()&&!PROJ.some(p=>p.devId==d.id))by[d.id]=[]});
  const ids=Object.keys(by).sort((a,b)=>devName(a).localeCompare(devName(b)));
  $("count").textContent=`${ids.length} مطور · ${res.length} مشروع`+(hasU?" · الوحدات المطابقة بس ظاهرة":"");
  if(!ids.length){$("list").innerHTML='<div class="empty">مفيش نتائج</div>';return}
@@ -267,21 +271,25 @@ function render(){
 function tog(id){const cur=OPEN[id]!==undefined?OPEN[id]:(ALLMODE?ALLMODE=="open":false);OPEN[id]=!cur;localStorage.setItem("proj_open",JSON.stringify(OPEN));render()}
 function setAll(m){ALLMODE=m;OPEN={};localStorage.setItem("proj_allmode",m);localStorage.setItem("proj_open","{}");render()}
 function devBox(d){const sec=DSEC[d.id],ss=sec?(sec.sales||[]).map(x=>`<span class="tag g">${esc(x.name)}: <span class="num">${esc(x.phone)}</span></span>`).join(" "):"";
- const btn=`<button class="pri sm" style="padding:5px 12px" onclick="openForm(null,'${d.id}')">＋ مشروع لـ ${esc(d.name)}</button> <button class="ic sm" onclick="openDev('${d.id}')">${isAdmin()?"تعديل المطور":"اطلب تعديل"}</button>`+(isAdmin()?` <button class="ic sm" onclick="hideDev('${d.id}')">${d.hidden?"إظهار":"إخفاء"}</button> <button class="ic sm" style="color:var(--bad)" onclick="delDev('${d.id}')">حذف</button>`:"");
+ const btn=`<button class="pri sm" style="padding:5px 12px" onclick="openForm(null,'${d.id}')">＋ مشروع لـ ${esc(d.name)}</button> <button class="ic sm" onclick="openDev('${d.id}')">${isAdmin()?"تعديل المطور":"اطلب تعديل"}</button>`+(isAdmin()?` <button class="ic sm" onclick="hideDev('${d.id}')">${d.hidden?"إظهار":"إخفاء"}</button> <button class="ic sm" onclick="moveDev('${d.id}')">نقل لـ ${AREAS[otherArea()]}</button> <button class="ic sm" style="color:var(--bad)" onclick="delDev('${d.id}')">حذف</button>`:"");
  return `<div class="dphones">${d.phone?`تليفون الشركة: <span class="num">${esc(d.phone)}</span>`:""}${ss?`<div class="meta">🔒 ${ss}</div>`:""}<div class="row-act">${btn}</div></div>`}
 function card({p,us}){
  const tc=p.tier=="immediate"?"imm":p.tier=="far"?"far":"",sl=PSEC[p.id]&&PSEC[p.id].sales;
  return `<div class="card"><h3>${esc(p.name)}</h3><div class="meta"><span class="tag ${tc}">${TIERS[p.tier]}</span><span class="tag g">${AREAS[p.area]}</span>${p.loc?`<span class="tag">${esc(p.loc)}</span>`:""}${p.date?`<span class="tag">التسليم: ${esc(p.date)}</span>`:""}${sl?`<span class="tag g">🔒 سيلز: <span class="num">${esc(sl)}</span></span>`:""}</div>
- ${p.note?`<div style="color:var(--mut);font-size:13px">${esc(p.note)}</div>`:""}
+ ${pfB(p,PF1)}${p.note?`<div class="pf"><b>ملاحظات</b><div>${esc(p.note)}</div></div>`:""}
  <table><tr><th>النوع</th><th>المساحة</th><th>السعر</th><th>المقدم</th><th>المدة</th><th>القسط الشهري</th></tr>
- ${us.map(u=>`<tr><td>${esc(u.type)}</td><td class="num">${nf(u.size)} م²</td><td class="num">${nf(u.price)}</td><td class="num">${nf(u.down)}</td><td>${+u.years?u.years+" سنين":"كاش"}</td><td class="num">${nf(u.monthly)}</td></tr>`).join("")}</table>
- <div class="row-act">${p.mediaM?`<button class="ic sm" onclick="showGal('${p.id}')">🗺 المخطط العام (${p.mediaM})</button>`:""}${p.mediaU?`<button class="ic sm" onclick="showGal('${p.id}')">📷 صور الوحدات (${p.mediaU})</button>`:""}<button class="ic sm" onclick="openForm('${p.id}')">${isAdmin()?"تعديل":"اطلب تعديل"}</button></div></div>`}
+ ${us.map(u=>`<tr><td>${esc(u.type)}${u.desc?`<div class="ud">${esc(u.desc)}</div>`:""}</td><td class="num">${nf(u.size)} م²</td><td class="num">${nf(u.price)}</td><td class="num">${nf(u.down)}</td><td>${+u.years?u.years+" سنين":"كاش"}</td><td class="num">${nf(u.monthly)}</td></tr>`).join("")}</table>
+ ${pfB(p,PF2)}
+ <div class="row-act">${p.mediaM?`<button class="ic sm" onclick="showGal('${p.id}')">🗺 المخطط العام (${p.mediaM})</button>`:""}${p.mediaU?`<button class="ic sm" onclick="showGal('${p.id}')">📷 صور الوحدات (${p.mediaU})</button>`:""}<button class="ic sm" onclick="openForm('${p.id}')">${isAdmin()?"تعديل":"اطلب تعديل"}</button>${isAdmin()?`<button class="ic sm" onclick="moveProj('${p.id}')">نقل لـ ${AREAS[p.area=="zafarana"?"sokhna":"zafarana"]}</button>`:""}</div></div>`}
+const otherArea=()=>area=="zafarana"?"sokhna":"zafarana";
+async function moveProj(id){const p=PROJ.find(x=>x.id==id);if(!p||!isAdmin())return;const to=p.area=="zafarana"?"sokhna":"zafarana";try{await B.set("projects",id,{area:to});toast("اتنقل لـ "+AREAS[to])}catch(e){alert("الصلاحيات منعت العملية")}}
+async function moveDev(id){if(!isAdmin())return;const to=otherArea(),ps=PROJ.filter(p=>p.devId==id&&p.area==area);if(!ps.length){toast("مفيش مشاريع للمطور هنا");return}if(!confirm("تنقل "+ps.length+" مشروع للمطور ده لـ "+AREAS[to]+"؟"))return;try{for(const p of ps)await B.set("projects",p.id,{area:to});toast("اتنقل "+ps.length+" مشروع لـ "+AREAS[to])}catch(e){alert("الصلاحيات منعت العملية")}}
 function fill(id,arr,all){const el=$(id),v=el.value;el.innerHTML=`<option value="">${all}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join("");el.value=arr.includes(v)?v:""}
 function resetF(){["q","aMin","aMax","yMin","dMax","mMax","fDev","fType","fInst"].forEach(i=>$(i).value="");tier="";render()}
 function closeM(i){$(i).classList.remove("on")}
 /* ---------- project form ---------- */
 function addU(u){u=u||{};const d=document.createElement("div");d.className="u";
- d.innerHTML=`<select>${UTYPES.map(t=>`<option ${t==u.type?"selected":""}>${t}</option>`).join("")}</select><input type="number" placeholder="مساحة م²" value="${esc(u.size)}"><input type="number" placeholder="السعر" value="${esc(u.price)}"><input type="number" placeholder="المقدم" value="${esc(u.down)}"><input type="number" placeholder="سنين" value="${esc(u.years)}"><input type="number" placeholder="قسط شهري" value="${esc(u.monthly)}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("uBox").appendChild(d)}
+ d.innerHTML=`<input type="text" class="udesc" placeholder="وصف الوحدة (مثال: دور ثاني، غرفتين، فيو بحر)" value="${esc(u.desc)}"><select>${UTYPES.map(t=>`<option ${t==u.type?"selected":""}>${t}</option>`).join("")}</select><input type="number" placeholder="مساحة م²" value="${esc(u.size)}"><input type="number" placeholder="السعر" value="${esc(u.price)}"><input type="number" placeholder="المقدم" value="${esc(u.down)}"><input type="number" placeholder="سنين" value="${esc(u.years)}"><input type="number" placeholder="قسط شهري" value="${esc(u.monthly)}"><button class="ic sm" onclick="this.parentNode.remove()">✕</button>`;$("uBox").appendChild(d)}
 function devFilter(){const q=norm(g("pDevQ")),cur=g("pDev");const l=DEVS.filter(d=>(!d.hidden||d.id==cur)&&(!q||norm(d.name).includes(q)||d.id==cur));$("pDev").innerHTML=l.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");if(l.some(d=>d.id==cur))$("pDev").value=cur;else if(q&&l.length)$("pDev").value=l[0].id}
 function openForm(id,devId){editId=id||null;
  const p=id?PROJ.find(x=>x.id==id):{devId:devId||(DEVS[0]||{}).id||"",name:"",area,tier:tier||"immediate",loc:"",date:"",note:"",units:[{}]};
@@ -291,15 +299,15 @@ function openForm(id,devId){editId=id||null;
  $("fTitle").textContent=id?(isAdmin()?"تعديل مشروع":"طلب تعديل مشروع"):"مشروع جديد";
  $("fNote").style.display=id&&!isAdmin()?"block":"none";$("pSave").textContent=id&&!isAdmin()?"ابعت الطلب للمدير":"حفظ";
  $("delBtn").style.display=id&&isAdmin()?"":"none";
- pDev.value=p.devId;pName.value=p.name;pArea.value=p.area;pTier.value=p.tier;pLoc.value=p.loc||"";pDate.value=p.date||"";pNote.value=p.note||"";
+ pDev.value=p.devId;pName.value=p.name;pArea.value=p.area;pTier.value=p.tier;pLoc.value=p.loc||"";pDate.value=p.date||"";pNote.value=p.note||"";PFK.forEach(([k])=>{$("p_"+k).value=p[k]||""});
  pSales.value=(id&&PSEC[id]&&PSEC[id].sales)||"";$("mMaster").value="";$("mUnits").value="";$("mHave").textContent=id&&(p.mediaM||p.mediaU)?`موجود: مخطط ${p.mediaM||0} · صور ${p.mediaU||0} (المسح من شاشة الصور)`:"";
  $("uBox").innerHTML="";(p.units.length?p.units:[{}]).forEach(addU);$("mForm").classList.add("on")}
-function readUnits(){return [...document.querySelectorAll("#uBox .u")].map(r=>{const i=r.querySelectorAll("input,select");return{type:i[0].value,size:+i[1].value||0,price:+i[2].value||0,down:+i[3].value||0,years:+i[4].value||0,monthly:+i[5].value||0}}).filter(u=>u.size||u.price)}
-const unitTxt=us=>us.map(u=>`${u.type} ${u.size}م² / ${nf(u.price)}ج / مقدم ${nf(u.down)} / ${u.years?u.years+" سنين":"كاش"} / ${nf(u.monthly)}`).join(" · ")||"—";
+function readUnits(){return [...document.querySelectorAll("#uBox .u")].map(r=>{const i=r.querySelectorAll("input,select"),o={type:i[1].value,size:+i[2].value||0,price:+i[3].value||0,down:+i[4].value||0,years:+i[5].value||0,monthly:+i[6].value||0},d=i[0].value.trim();if(d)o.desc=d;return o}).filter(u=>u.size||u.price)}
+const unitTxt=us=>us.map(u=>`${u.type}${u.desc?" ("+u.desc+")":""} ${u.size}م² / ${nf(u.price)}ج / مقدم ${nf(u.down)} / ${u.years?u.years+" سنين":"كاش"} / ${nf(u.monthly)}`).join(" · ")||"—";
 async function saveP(){
  if(!pDev.value){alert("اختار المطور الأول (أو ضيف مطور جديد)");return}
  if(!pName.value.trim()){alert("اكتب اسم المشروع");return}
- const data={devId:pDev.value,name:pName.value.trim(),area:pArea.value,tier:pTier.value,loc:pLoc.value.trim(),date:pDate.value.trim(),note:pNote.value.trim(),units:readUnits()},sales=pSales.value.trim();
+ const data={devId:pDev.value,name:pName.value.trim(),area:pArea.value,tier:pTier.value,loc:pLoc.value.trim(),date:pDate.value.trim(),note:pNote.value.trim(),units:readUnits()};PFK.forEach(([k])=>{const v=$("p_"+k).value.trim();if(v||(editId&&(PROJ.find(x=>x.id==editId)||{})[k]))data[k]=v});const _d=data;const sales=pSales.value.trim();
  try{
  const media=await readMedia();
  if(!editId){const cnt={mediaM:media.filter(x=>x.kind=="master").length,mediaU:media.filter(x=>x.kind=="unit").length};const id=await B.add("projects",null,{...data,...cnt,createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});
@@ -357,14 +365,14 @@ async function decide(id,ok){const r=REQS.find(x=>x.id==id);if(!r||r.status!="pe
 /* ---------- admin tools ---------- */
 function openTools(){$("mTools").classList.add("on")}
 function dl(name,txt,mime){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click()}
-function exportJ(){dl("projects.json",JSON.stringify({developers:DEVS.map(d=>({name:d.name,phone:d.phone,hidden:!!d.hidden,sales:(DSEC[d.id]||{}).sales||[],projects:PROJ.filter(p=>p.devId==d.id).map(p=>({name:p.name,area:p.area,tier:p.tier,loc:p.loc,date:p.date,note:p.note,sales:(PSEC[p.id]||{}).sales||"",units:p.units}))}))},null,1),"application/json")}
+function exportJ(){dl("projects.json",JSON.stringify({developers:DEVS.map(d=>({name:d.name,phone:d.phone,hidden:!!d.hidden,sales:(DSEC[d.id]||{}).sales||[],projects:PROJ.filter(p=>p.devId==d.id).map(p=>({name:p.name,area:p.area,tier:p.tier,loc:p.loc,date:p.date,note:p.note,...Object.fromEntries(PFK.map(([k])=>[k,p[k]||""])),sales:(PSEC[p.id]||{}).sales||"",units:p.units}))}))},null,1),"application/json")}
 function exportCSV(){const r=[["المطور","تليفون الشركة","المشروع","المنطقة","التسليم","الموقع","تاريخ التسليم","النوع","المساحة","السعر","المقدم","سنين التقسيط","القسط الشهري"]];
  PROJ.forEach(p=>{const d=DEVS.find(x=>x.id==p.devId)||{};p.units.forEach(u=>r.push([d.name,d.phone,p.name,AREAS[p.area],TIERS[p.tier],p.loc,p.date,u.type,u.size,u.price,u.down,u.years,u.monthly]))});
  dl("projects.csv","\ufeff"+r.map(x=>x.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")}
 async function importF(inp){const f=inp.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.developers)throw 0;let n=0;
  for(const d of j.developers){const ex=DEVS.find(x=>norm(x.name)==norm(d.name));let id=ex&&ex.id;
   if(!id){id=await B.add("projDevs",null,{name:d.name,phone:d.phone||"",hidden:!!d.hidden,createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});await B.add("projDevSecrets",id,{sales:d.sales||[],createdByUid:ME.uid})}
-  for(const p of d.projects||[]){const pid=await B.add("projects",null,{devId:id,name:p.name,area:p.area||"sokhna",tier:p.tier||"immediate",loc:p.loc||"",date:p.date||"",note:p.note||"",units:p.units||[],createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});await B.add("projSecrets",pid,{sales:p.sales||"",createdByUid:ME.uid});n++}}
+  for(const p of d.projects||[]){const pid=await B.add("projects",null,{devId:id,name:p.name,area:p.area||"sokhna",tier:p.tier||"immediate",loc:p.loc||"",date:p.date||"",note:p.note||"",...Object.fromEntries(PFK.filter(([k])=>p[k]).map(([k])=>[k,p[k]])),units:p.units||[],createdByUid:ME.uid,createdByName:ME.name||ME.username,ts:Date.now()});await B.add("projSecrets",pid,{sales:p.sales||"",createdByUid:ME.uid});n++}}
  toast(`اتضاف ${n} مشروع`);closeM("mTools")}catch(e){alert("الملف مش مفهوم")}}
 
 /* ---------- accounts (admin) + forced password change ---------- */
